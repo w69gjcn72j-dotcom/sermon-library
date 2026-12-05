@@ -198,6 +198,17 @@
   .reflect h3 { color: var(--rose); }
   .reflect p { font-size: 1.03rem; }
 
+  /* Listen: read the day's devotion aloud (browser voice) */
+  .audionote { margin-top: 0.6rem; color: var(--cream-dim); font-size: 0.8rem; line-height: 1.45; max-width: 34rem; }
+  .listenrow { margin-top: 0.9rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .listenrow .btn { font-size: 0.88rem; padding: 0.5rem 1.05rem; display: inline-flex; align-items: center; gap: 0.45rem; }
+  .listenrow .btn svg { width: 15px; height: 15px; flex: none; }
+  .listenrow .btn.listen.playing { background: rgba(212,162,83,0.18); }
+  .listenrow .stop[hidden] { display: none; }
+  .listenrow label.speed { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--cream-dim); font-size: 0.8rem; }
+  .listenrow select { background: transparent; color: var(--cream); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.3rem 0.6rem; font: inherit; }
+  .listenrow select option { color: #000; }
+
   .markrow { margin-top: 1.7rem; display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
   .navrow { margin-top: 1.2rem; display: flex; gap: 0.6rem; }
   .navrow .btn { flex: 1; text-align: center; padding: 0.6rem 1rem; font-size: 0.9rem; }
@@ -237,7 +248,7 @@
   /* ---- print: the whole week ---- */
   @media print {
     body { background: #fff; color: #111; }
-    body::before, body::after, .topbar, .rail-wrap, .markrow, .navrow, .prog, .tools, .tip, .btn, footer { display: none !important; }
+    body::before, body::after, .topbar, .rail-wrap, .markrow, .navrow, .prog, .tools, .tip, .btn, .listenrow, .audionote, footer { display: none !important; }
     .shell { width: 100%; padding: 0; }
     .day { display: block !important; page-break-after: always; animation: none; }
     .day h2, header.hero h1 { color: #3a2a10; }
@@ -330,6 +341,88 @@
    ========================================================================== */
 
 const WEEKS = [
+{
+  id: "luke7-31-50",
+  title: "神的智慧与我们蒙赦免的证明",
+  passage: "路加福音 7:31–50",
+  start: "2026-12-07",
+  idea: "不要做那些要求神随着你的曲调起舞的婴孩，要做爱耶稣——那位免去我们债务的主——的儿女，以你的爱证明神的智慧是对的。",
+  how: "每天一篇简短的灵修，共六篇，从主日讲道后的星期一到星期六。花五到十分钟：先从自己的圣经读经文，再读反思，然后用自己的话把祷告献给神。整天把反思问题放在心里。",
+  three: "每天为三位还不是基督徒的朋友祷告——求神的恩慈引领他们悔改，也求神赐下机会，让你能把其中一位引到耶稣面前。",
+  days: [
+    {
+      t: "随我们的曲调起舞",
+      read: "路加福音 7:31–32（和合本）",
+      body: [
+        "耶稣说，这世代的人好像孩童坐在街市上，彼此呼叫说：「我们向你们吹笛，你们不跳舞；我们向你们举哀，你们不啼哭。」这些孩子在街市上奏乐，并不只是为了娱乐，他们是要街市上的人随着他们的曲调起舞。",
+        "乐师演奏，是想传达一种心情。我们主日早上唱《如鹿切慕溪水》，是D大调，明亮、振奋，你可以随着它跳舞。若改成小调，就比较暗淡，甚至有点悲伤，就难以起舞，就算跳，也会慢得多。",
+        "耶稣是说，那一代的人按着自己的曲调过日子，也期望神的使者约翰和耶稣照着他们的曲调奏乐。过去几个星期我们看到，耶稣并不是有些人所期待的那样。许多宗教教师对耶稣在安息日医病感到惊讶。连施洗约翰也差门徒去问，耶稣是否真是他们所等候的那一位。然而耶稣正是那一位，祂是基督。",
+        "我们不能随着每一个人的曲调起舞，更不可要求神随着我们的曲调起舞。我们要谦卑下来，聆听祂的话语，好让我们与祂同调歌唱。"
+      ],
+      pray: "天父，求你赦免我们，因为我们常常自奏自己的曲调，还要求你随着起舞。求你使我们谦卑，聆听你的话语，好与你同调歌唱。主啊，我们也求你，在圣保罗堂兴起三个新的周中成长小组，让你的子民可以一起聆听你的话语。奉耶稣的名求，阿们。",
+      ask: "你是在哼着世界的曲调，还是在歌唱，荣耀神的赞美？"
+    },
+    {
+      t: "埋怨神",
+      read: "路加福音 7:33–35（和合本）",
+      body: [
+        "施洗的约翰「不吃饼，不喝酒」，他们就说：「他是被鬼附着的。」人子耶稣「也吃也喝」，他们又说：「看哪，这个人贪食好酒，是税吏和罪人的朋友！」他们埋怨约翰——神所差遣的先锋，也埋怨耶稣——人子，同时也是神的儿子。归根结底，他们是在埋怨神。",
+        "他们大概不会直接这样说，但他们所做的正是如此。神差遣祂的使者和仆人，向我们显明祂的曲调。当他们埋怨约翰和耶稣都不随着他们的曲调起舞，其实就是在埋怨神没有随着他们的曲调起舞。坐下来埋怨实在太容易了，不是吗？有时候提出不满是合宜的，但我们必须小心，不要因埋怨神的使者而埋怨神。",
+        "讲员承认，自己年轻的时候，以为自己比老师、比带领的人、甚至比牧师做得更好。如今回头看，才发现自己多么愚昧、骄傲。他们满怀爱心、牺牲自己地教导他圣经，他不但不感恩，反而埋怨。这并没有显出他更好，只显出他多么不成熟。这种试探不只临到年轻人，年老的时候也一样会有。",
+        "但并不是每个人都埋怨。「但智慧之子都以智慧为是」，也可以译作「智慧被宣告为对」。有些人像街市上不成熟的孩子，但也有一些儿女认出神的智慧。他们肯定，由约翰宣告、最终由耶稣宣告的福音，是美善而有智慧的。"
+      ],
+      pray: "主啊，求你赦免我们，因为我们曾埋怨你的仆人，也就是在埋怨你。求你用服事人的心，替换我们不成熟的心，让我们信靠你，你必供应我们下一步所需要的。主啊，也求你为 KOGKids、KOGYouth 和 KogMini 供应六位合格的新同工。奉耶稣的名求，阿们。",
+      ask: "在你下次埋怨神、埋怨祂的仆人和祂的教会之前，你的埋怨是从哪里来的？"
+    },
+    {
+      t: "香膏与眼泪",
+      read: "路加福音 7:36–39（和合本）",
+      body: [
+        "法利赛人西门请耶稣吃饭。法利赛人通常质问、嘲讽、埋怨耶稣，所以这似乎是一个好的开始。但事情并不如表面所见。晚餐本来按计划进行，直到城里的一个女人出现。",
+        "她是个罪人，圣经没有告诉我们她犯的是什么罪。西门并没有邀请她，但她一听说耶稣在那里，就带来一玉瓶非常昂贵的香膏，约等于今天的七万四千元。最昂贵的香水之一，是香奈儿五号 Grand Extrait，每盎司四千二百元。如果这个女人今天来见耶稣，她会把十七点六盎司倒在祂身上。真是奢华！",
+        "比香膏更宝贵的是她的眼泪。香膏是预先预备的，眼泪却不是。她毫无保留。看来她听过耶稣赦罪的信息，也接受了。她的眼泪不是悲伤的眼泪，而是如释重负的眼泪，是宝贵的喜乐之泪，因为神赦免了她。她爱耶稣，因为祂赦免了像她这样的罪人。",
+        "西门心里说，这人若是先知，必知道这是个怎样的女人。西门对耶稣的评价一点也不高。讽刺的是，真正不明白眼前发生何事的，正是西门。他不知不觉间显明自己是街市上那个不成熟的孩子，期望神照着他的曲调唱歌。"
+      ],
+      pray: "主耶稣，感谢你，那女人带着香膏和眼泪来到你面前，也感谢你赦免了像我们这样的罪人。求你保守我们，不要期望你随着我们的曲调唱歌。主啊，我们也为中文平行堂会祷告，求你兴起四位新的司琴，使你的子民能够欢欢喜喜地赞美你。奉耶稣的名求，阿们。",
+      ask: "你爱耶稣，是因为祂赦免了像你这样的罪人吗？"
+    },
+    {
+      t: "免去债务的主",
+      read: "路加福音 7:40–43（和合本）",
+      body: [
+        "耶稣向西门讲了一个简短的比喻：一个债主有两个欠债的人，一个欠五百得拿利，一个欠五十得拿利。一得拿利大约是一天的工资，所以这两笔债分别约等于两年和两个月的工资。想一想你一年赚多少，除以六，那仍然是个不小的数目，不是吗？想象你欠了别人这么多钱，又还不起。现在想象他把你的债一笔勾销。再把这数目乘以十，想象这笔债也被勾销。你一定欣喜若狂！",
+        "谁会更爱那位免去债务的人呢？这对西门来说也很明显，只是他几乎是勉强地说：「我想是那多得恩免的。」当然是！这就是为什么那女人爱耶稣爱得那么奢华。她爱祂，因为祂是免去她债务的主。",
+        "罪是我们与神之间的鸿沟。我们是照着神的形象造的，本该完美地反映祂的荣耀，并且尽心、尽性、尽意、尽力爱祂。但我们远远达不到。我们用垃圾填满这道鸿沟：我们的野心、自私、仇恨和邪恶。这鸿沟中的每一桩罪，神都要追讨一笔债。每一天的每一秒都属于神。我们欠神一笔极大的债。但耶稣来，就是要为所有到祂面前来的人勾销这笔债。",
+        "西门最大的缺陷，是看不见自己的债有多严重。他指出别人的债来定罪人，却把自己的债轻描淡写，甚至否认。我们也很容易犯同样的毛病：指出别人的罪来显示自己高人一等，对自己的罪却极其短视。"
+      ],
+      pray: "主耶稣，你是那位伟大的免债之主。求你开我们的眼睛，使我们看见自己的债有多大，你的赦免更是何等丰盛。现在我们在你面前说出自己的罪，求你勾销我们的债。主啊，我们也求你使我们的教会在年底前增长到75个家庭，让更多的人来到那位免去债务的主面前。奉耶稣的名求，阿们。",
+      ask: "今天你需要在神面前说出哪一笔债，求耶稣为你勾销？"
+    },
+    {
+      t: "赦免多的，爱就多",
+      read: "路加福音 7:44–47（和合本）",
+      body: [
+        "在耶稣的时代，道路又脏又多尘土，人们穿着凉鞋，所以进屋的时候脚一定很脏。作为主人，西门没有义务替耶稣洗脚，但若能给祂一点水洗脚，就体贴多了。这个不请自来的女人，却做了最殷勤的事。那不是她的晚餐，她却承担了主人本该提供的服事。西门没有亲吻耶稣，她却不住地亲祂的脚。西门没有用油抹祂，她却更进一步，用香膏抹祂。这女人爱耶稣，比西门爱得多得多。为什么呢？",
+        "「所以我告诉你，她许多的罪都赦免了，因为她的爱多；但那少得赦免的，他的爱就少。」她不是因为爱得多才得赦免，而是反过来。她知道自己许多的罪已经赦免了，这驱使她有非凡的爱和奢华的礼物。她的礼物，是为蒙赦免而欢庆。那些少得赦免的，爱就少。他们很少欢庆，因为他们看不见自己罪的深重。",
+        "如果我们蒙赦免得多，就会爱神多。我们会渴望在祂的同在里。我们会谦卑地服事祂，甚至冒着受羞辱的风险。我们会慷慨奉献，超乎所要求的，因为神赐给我们的远远更多。但如果我们蒙赦免得少，对神和祂的子民的爱就少。我们会很快论断别人是罪人，也给得很少，因为我们宁愿把钱花在别的事上。"
+      ],
+      pray: "天父，感谢你赦免了我们许多的罪。求你帮助我们看见自己罪的深重和你赦免的伟大，使我们爱你多，并且超乎所要求地服事和奉献。主啊，我们也为2027年搬到新的学校礼堂祷告：求你供应我们下一步所需要的，使我们成为一间慷慨爱人的教会，爱那些耶稣所爱的人。奉耶稣的名求，阿们。",
+      ask: "你的爱，对你在神面前蒙赦免说明了什么？你爱神是多，还是少？"
+    },
+    {
+      t: "平平安安地回去",
+      read: "路加福音 7:48–50（和合本）",
+      body: [
+        "耶稣对她说：「你的罪赦免了。」她蒙了赦免，所以爱神。她的爱证实她已蒙赦免，这又驱使她更爱祂。这像一个循环：我们对神的爱，是由祂的赦免所驱动，也是我们已蒙赦免的凭据。同席的人问：「这是什么人，竟然赦罪呢？」是的，耶稣可以宣告她蒙赦免，因为她信祂，她的信靠是对的。「你的信救了你，平平安安地回去吧！」",
+        "她的信心、她的爱，以及她对赦免的认识，都可以追溯到第29节那些「称神为义」的人，以及第35节的「智慧之子都以智慧为是」。这个女人，与历代所有的基督徒一样，宣告神是美善、公义的，并且藉着耶稣拯救罪人，是称义的。她奢华的爱证明了两件事：她已蒙赦免，神是有智慧的。正如Dennis Poon 设计的摩天大楼证明他是一位出色的结构工程师，智慧之子的爱，也证明神的智慧是对的。",
+        "在我们的教会里，爱得多是什么样子？就是教导孩子，在没有人注意时订装 Companion 小册子，把一杯水递给你还不认识的人。就是像这个女人一样，邀请人来参加圣诞音乐会时，甘愿被拒绝、被羞辱。就是即使没有排到你当值，也支持你的团队。就是慷慨地爱那些耶稣所爱的人。",
+        "不要留在西门桌前那些婴孩中间，要与智慧的儿女一同来到耶稣的脚前。只有来到祂面前，因信靠祂、因你的债已蒙赦免而爱祂，你才会得着平安。"
+      ],
+      pray: "主耶稣，感谢你对所有信靠你的人说：「你的信救了你，平平安安地回去吧。」愿我们的服事和奉献证明你是有智慧的，也证明我们已蒙赦免。主啊，我们也为12月20日的社区圣诞音乐会祷告：求你赐我们勇气去邀请人，即使冒着被拒绝的风险，也求你吸引他们来到和平的君王面前。奉耶稣的名求，阿们。",
+      ask: "我的服事和奉献，在教会里证明了什么？"
+    }
+  ]
+},
 {
   id: "luke7-1-30",
   title: "当神不照我们的期待行事",
@@ -1785,6 +1878,122 @@ function chapterUrl(ref) {
   return "https://www.bible.com/bible/48/" + code + "." + m[2] + ".CUNPSS-%E7%A5%9E";
 }
 
+/* ---- Listen: read the day's devotion aloud with the browser's own voice ----
+   Reads the day's title, reflection, prayer and question. It does NOT read the Bible
+   passage: the reading link opens the Bible App, which has its own audio. */
+const TTS_ZH = /^zh/i.test(document.documentElement.lang);
+const TTS_T = TTS_ZH ? {
+  listen: "朗读今日灵修", pause: "暂停", resume: "继续", stop: "停止", speed: "语速",
+  rates: [["0.85", "慢"], ["1", "正常"], ["1.2", "快"]],
+  pray: "祷告。", reflect: "反思。",
+  note: "圣经经文：点上面的读经，在圣经应用程序中打开，可用其中的播放键收听经文录音。"
+} : {
+  listen: "Listen to today’s devotion", pause: "Pause", resume: "Resume", stop: "Stop", speed: "Speed",
+  rates: [["0.85", "Slower"], ["1", "Normal"], ["1.2", "Faster"]],
+  pray: "Pray.", reflect: "Reflect.",
+  note: "For the Bible reading itself, tap the reading above to open it in the Bible App and use its audio button."
+};
+const ttsSynth = window.speechSynthesis || null;
+const tts = { q: [], i: 0, gen: 0, sec: null, state: "idle", rate: parseFloat(store("tts-rate")) || 1 };
+
+function ttsSay(t) {
+  if (TTS_ZH) {
+    return t.replace(/(\d+)\s*[:：]\s*(\d+)\s*[–—-]\s*(\d+)/g, "$1章$2节至$3节")
+            .replace(/(\d+)\s*[:：]\s*(\d+)/g, "$1章$2节");
+  }
+  return t.replace(/\bvv\.\s?(\d)/g, "verses $1").replace(/\bv\.\s?(\d)/g, "verse $1")
+          .replace(/(\d+):(\d+)\s*[–—-]\s*(\d+)/g, "$1 verse $2 to $3")
+          .replace(/(\d+):(\d+)/g, "$1 verse $2");
+}
+function ttsParts(d) {
+  return [d.t.replace(/[.。！？!?]+$/, "") + (TTS_ZH ? "。" : "."), ...d.body, TTS_T.pray, d.pray, TTS_T.reflect, d.ask].map(ttsSay);
+}
+/* Short chunks: long utterances are cut off by some browsers. */
+function ttsChunks(parts) {
+  const max = TTS_ZH ? 90 : 200, out = [];
+  parts.forEach(t => {
+    const sents = t.replace(/([。！？；]|[.!?;]["”’)]*(?=\s))\s*/g, "$1|").split("|");
+    let cur = "";
+    sents.forEach(s => {
+      if (cur && (cur + s).length > max) { out.push(cur); cur = s; } else { cur += s; }
+    });
+    if (cur.trim()) out.push(cur);
+  });
+  return out.filter(x => x.trim());
+}
+function ttsVoice() {
+  const vs = ttsSynth.getVoices(), want = TTS_ZH ? ["zh-cn", "zh"] : ["en-au", "en-gb", "en"];
+  for (const p of want) {
+    const v = vs.find(v => v.lang && v.lang.replace("_", "-").toLowerCase().indexOf(p) === 0);
+    if (v) return v;
+  }
+  return null;
+}
+function ttsUI(sec, state) {
+  if (!sec) return;
+  const b = sec.querySelector(".listen"), s = sec.querySelector(".stop");
+  if (!b || !s) return;
+  b.querySelector("span").textContent = state === "playing" ? TTS_T.pause : state === "paused" ? TTS_T.resume : TTS_T.listen;
+  b.classList.toggle("playing", state !== "idle");
+  b.setAttribute("aria-pressed", state === "playing" ? "true" : "false");
+  s.hidden = state === "idle";
+}
+function ttsStop() {
+  tts.gen++;
+  if (ttsSynth) { ttsSynth.cancel(); if (ttsSynth.paused) ttsSynth.resume(); }
+  const sec = tts.sec;
+  tts.sec = null; tts.state = "idle"; tts.q = []; tts.i = 0;
+  ttsUI(sec, "idle");
+}
+function ttsNext(gen) {
+  if (gen !== tts.gen) return;
+  if (tts.i >= tts.q.length) { ttsStop(); return; }
+  const u = new SpeechSynthesisUtterance(tts.q[tts.i]);
+  const v = ttsVoice();
+  if (v) u.voice = v;
+  u.lang = v ? v.lang : (TTS_ZH ? "zh-CN" : "en-AU");
+  u.rate = tts.rate;
+  u.onend = () => { if (gen === tts.gen) { tts.i++; ttsNext(gen); } };
+  u.onerror = e => { if (gen === tts.gen && e.error !== "canceled" && e.error !== "interrupted") ttsStop(); };
+  ttsSynth.speak(u);
+}
+function wireListen(sec, d) {
+  sec.querySelector(".audionote").textContent = TTS_T.note;
+  const row = sec.querySelector(".listenrow");
+  if (!ttsSynth || typeof SpeechSynthesisUtterance === "undefined") { row.remove(); return; }
+  row.innerHTML =
+    '<button class="btn ghost listen" type="button" aria-pressed="false">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><span></span></button>' +
+    '<button class="btn ghost stop" type="button" hidden></button>' +
+    '<label class="speed"><span></span><select></select></label>';
+  const lb = row.querySelector(".listen"), st = row.querySelector(".stop"), sel = row.querySelector("select");
+  st.textContent = TTS_T.stop;
+  row.querySelector(".speed span").textContent = TTS_T.speed;
+  TTS_T.rates.forEach(r => {
+    const o = document.createElement("option");
+    o.value = r[0]; o.textContent = r[1];
+    if (parseFloat(r[0]) === tts.rate) o.selected = true;
+    sel.appendChild(o);
+  });
+  ttsUI(sec, "idle");
+  sel.onchange = () => {
+    tts.rate = parseFloat(sel.value) || 1;
+    store("tts-rate", String(tts.rate));
+    [].forEach.call(document.querySelectorAll(".listenrow select"), x => { x.value = sel.value; });
+  };
+  st.onclick = () => ttsStop();
+  lb.onclick = () => {
+    if (tts.sec === sec && tts.state === "playing") { ttsSynth.pause(); tts.state = "paused"; ttsUI(sec, "paused"); return; }
+    if (tts.sec === sec && tts.state === "paused") { ttsSynth.resume(); tts.state = "playing"; ttsUI(sec, "playing"); return; }
+    ttsStop();
+    tts.sec = sec; tts.state = "playing"; tts.q = ttsChunks(ttsParts(d)); tts.i = 0;
+    ttsUI(sec, "playing");
+    const g = tts.gen;
+    setTimeout(() => ttsNext(g), 60);
+  };
+}
+window.addEventListener("pagehide", () => { if (ttsSynth) ttsSynth.cancel(); });
+
 const DAYNAMES = ["星期一","星期二","星期三","星期四","星期五","星期六"];
 const MONTHS = null; /* Chinese dates are numeric */
 
@@ -1854,6 +2063,7 @@ function buildWeekSelect() {
 }
 
 function renderWeek() {
+  ttsStop();
   const w = WEEKS[wIdx];
   $("weekSel").value = wIdx;
   $("wTitle").textContent = w.title;
@@ -1897,6 +2107,7 @@ function renderWeek() {
       '<h2></h2>' +
       '<p class="day-date"></p>' +
       '<a class="readref" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0-3-1.5-6-1.5-9 0V5z"/><path d="M12 5v14"/></svg><span class="rr"></span><span class="rrgo" aria-hidden="true">&#8599;</span></a>' +
+      '<p class="audionote"></p><div class="listenrow"></div>' +
       '<div class="prose"></div>' +
       '<div class="block pray"><h3>祷告</h3><p class="pp"></p></div>' +
       '<div class="block three"><h3>本周每一天</h3><p class="tt"></p></div>' +
@@ -1914,6 +2125,7 @@ function renderWeek() {
     sec.querySelector(".pp").textContent = d.pray;
     sec.querySelector(".tt").textContent = w.three;
     sec.querySelector(".rf").textContent = d.ask;
+    wireListen(sec, d);
     sec.querySelector(".mark").onclick = () => {
       store(doneKey(w, i), isDone(w, i) ? "0" : "1");
       paint();
@@ -1925,6 +2137,7 @@ function renderWeek() {
 }
 
 function renderDay() {
+  ttsStop();
   const w = WEEKS[wIdx];
   dIdx = Math.max(0, Math.min(w.days.length - 1, dIdx));
   [].forEach.call($("days").children, (sec, i) => { sec.style.display = i === dIdx ? "" : "none"; });

@@ -198,6 +198,17 @@
   .reflect h3 { color: var(--rose); }
   .reflect p { font-size: 1.03rem; }
 
+  /* Listen: read the day's devotion aloud (browser voice) */
+  .audionote { margin-top: 0.6rem; color: var(--cream-dim); font-size: 0.8rem; line-height: 1.45; max-width: 34rem; }
+  .listenrow { margin-top: 0.9rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .listenrow .btn { font-size: 0.88rem; padding: 0.5rem 1.05rem; display: inline-flex; align-items: center; gap: 0.45rem; }
+  .listenrow .btn svg { width: 15px; height: 15px; flex: none; }
+  .listenrow .btn.listen.playing { background: rgba(212,162,83,0.18); }
+  .listenrow .stop[hidden] { display: none; }
+  .listenrow label.speed { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--cream-dim); font-size: 0.8rem; }
+  .listenrow select { background: transparent; color: var(--cream); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.3rem 0.6rem; font: inherit; }
+  .listenrow select option { color: #000; }
+
   .markrow { margin-top: 1.7rem; display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
   .navrow { margin-top: 1.2rem; display: flex; gap: 0.6rem; }
   .navrow .btn { flex: 1; text-align: center; padding: 0.6rem 1rem; font-size: 0.9rem; }
@@ -237,7 +248,7 @@
   /* ---- print: the whole week ---- */
   @media print {
     body { background: #fff; color: #111; }
-    body::before, body::after, .topbar, .rail-wrap, .markrow, .navrow, .prog, .tools, .tip, .btn, footer { display: none !important; }
+    body::before, body::after, .topbar, .rail-wrap, .markrow, .navrow, .prog, .tools, .tip, .btn, .listenrow, .audionote, footer { display: none !important; }
     .shell { width: 100%; padding: 0; }
     .day { display: block !important; page-break-after: always; animation: none; }
     .day h2, header.hero h1 { color: #3a2a10; }
@@ -330,6 +341,88 @@
    ========================================================================== */
 
 const WEEKS = [
+{
+  id: "luke7-31-50",
+  title: "The Proof of God’s Wisdom and Our Forgiveness",
+  passage: "Luke 7:31–50",
+  start: "2026-12-07",
+  idea: "Don’t be infants who demand that God dance to your tune, but be children whose love for Jesus, the debt-canceller, proves God’s wisdom right.",
+  how: "Six short readings, one for each weekday and Saturday after Sunday’s sermon. Take five or ten minutes: read the passage from your own Bible first, then the reflection, then pray the prayer in your own words. Keep the reflection question in front of you through the day.",
+  three: "Each day, pray for three friends who aren’t Christians yet — that God’s kindness would lead them to repentance, and for an opportunity to point one of them to Jesus.",
+  days: [
+    {
+      t: "Dance to Our Tune",
+      read: "Luke 7:31–32 (CSB)",
+      body: [
+        "Jesus says the people of his generation are like children sitting in the marketplace, calling out to each other, “We played the flute for you, but you didn’t dance; we sang a lament, but you didn’t weep!” These children are not playing music just for entertainment. They want everyone in the market to dance to their tune.",
+        "When musicians play, they want to convey a feeling. When we sang ‘As the Deer’ on Sunday morning, it was in D major. It is bright and uplifting, and you can dance to it. Change it to minor and it is darker, even a little sad. It is much harder to dance to, and if you do, it is slower.",
+        "Jesus is saying that the people of his generation were playing their lives to their own tune, and they expected God’s messengers, John and Jesus, to play to their tune as well. Over the past few weeks we have seen how Jesus was not what some people expected. Many religious teachers were surprised that he healed on the Sabbath. Even John the Baptist sent his disciples to ask whether Jesus was really the One they had been waiting for. Yet Jesus was the One. He was the Christ.",
+        "We cannot dance to everyone’s tune, and we must never ask God to dance to ours. Instead, we humble ourselves and listen to his word, so that we sing in tune with him."
+      ],
+      pray: "Father, forgive us for the times we have played our own tune and expected you to dance to it. Humble us to listen to your word, so that we sing in tune with you. And Lord, we ask you for three new mid-week Growth Groups at St Paul’s, where your people can listen to your word together. In Jesus’ name, amen.",
+      ask: "Are you humming to the tune of the world, or singing to the glory of God’s praises?"
+    },
+    {
+      t: "Complaining About God",
+      read: "Luke 7:33–35 (CSB)",
+      body: [
+        "John the Baptist “did not come eating bread or drinking wine,” and they said, “He has a demon!” Jesus, the Son of Man, came “eating and drinking,” and they said, “Look, a glutton and a drunkard, a friend of tax collectors and sinners!” They complained about John, the herald sent by God, and they complained about Jesus, the Son of Man, who is also the Son of God. Ultimately, they were complaining about God.",
+        "They probably would not have said so outright, but that is what they were doing. God sent his messengers and servants to show us his tune. When they complained that neither John nor Jesus danced to their tune, they were really complaining that God was not dancing to theirs. It is so tempting to sit and complain, isn’t it? Sometimes it is appropriate to complain, but we must be careful not to complain about God by complaining about his messengers.",
+        "Your preacher confessed that when he was younger, he thought he could do a better job than his teachers, his leaders, even his minister. Looking back, he can see how foolish and proud he was. They were lovingly and sacrificially teaching him the Bible, and instead of being grateful, he complained. It did not show that he was better; it showed how immature he was. This temptation is not limited to the young. It is there when we are old too.",
+        "But not everyone complains. “Yet wisdom is vindicated by all her children” can also be read, “Wisdom is declared right.” While some are like immature kids in the marketplace, there are children who recognise the wisdom of God. They affirm that the gospel, proclaimed by John and ultimately by Jesus, is good and wise."
+      ],
+      pray: "Lord, forgive us for the times we have complained about you by complaining about your servants. Replace our immature hearts with servants’ hearts, trusting you to provide what we need for our next step. And Lord, please provide six additional qualified helpers for KOGKids, KOGYouth and KogMini. In Jesus’ name, amen.",
+      ask: "Before you make your next complaint about God, his servants and his church, where is it coming from?"
+    },
+    {
+      t: "Perfume and Tears",
+      read: "Luke 7:36–39 (CSB)",
+      body: [
+        "Simon the Pharisee invites Jesus to dinner. Usually the Pharisees challenged, mocked and complained about Jesus, so this seems a step in the right direction. But things are not what they seem. The dinner went to plan until a woman from the town showed up.",
+        "She was known as a sinner, though the Bible does not tell us what her sin was. Simon had not invited her, but as soon as she heard about Jesus, she brought a very expensive jar of perfume, roughly $74,000 in today’s money. One of the most expensive perfumes is Chanel No. 5 Grand Extrait, at $4,200 an ounce. If she came to Jesus today, she would have poured 17.6 ounces of it on him. It was extravagant!",
+        "Even more precious than the perfume were her tears. The perfume was planned; the tears were not. She held nothing back. It seems she had heard Jesus’ message of forgiveness and accepted it. Her tears were not tears of sorrow but tears of relief, precious tears of joy because God had forgiven her. She loves Jesus for forgiving sinners like her.",
+        "Simon said to himself that if Jesus were a prophet, he would know what kind of woman she was. Simon did not have a high view of Jesus at all. The irony is that it was Simon who did not know what was happening. Without meaning to, Simon showed himself to be an immature kid in the marketplace, expecting God to sing to his tune."
+      ],
+      pray: "Lord Jesus, thank you for the woman who came to you with perfume and tears, and thank you for forgiving sinners like us. Keep us from expecting you to sing to our tune. And Lord, we pray for four new accompanists for our Chinese Parallel congregation, so that your people may sing your praise with joy. In Jesus’ name, amen.",
+      ask: "Do you love Jesus because he forgives sinners like you?"
+    },
+    {
+      t: "The Debt-Canceller",
+      read: "Luke 7:40–43 (CSB)",
+      body: [
+        "Jesus tells Simon a mini parable: a creditor had two debtors, one who owed five hundred denarii and one who owed fifty. A denarius is about a day’s wage, so the debts are about two years’ pay and two months’ pay. Think about what you earn in a year and divide it by six. That is still a big number, isn’t it? Imagine owing someone that much and not being able to pay him back. Now imagine him cancelling your debt. Now multiply that by ten, and imagine that debt being cancelled too. You would be ecstatic!",
+        "Who would love the one who cancelled the debt more? It was obvious to Simon as well, but he said it almost reluctantly: “I suppose the one he forgave more.” Of course! That is why the woman was so extravagant in her love for Jesus. She loves him because he is her debt-canceller.",
+        "Sin is the gap between us and God. Made in God’s image, we should perfectly reflect his glory and love him with all our heart, soul, mind and strength. But we fall far short. We fill the gap with rubbish: our ambition, selfishness, hate and wickedness. For every sin in that gap, God demands a debt. Every second of every day belongs to God. We owe him a great debt. But Jesus came to cancel it for all who come to him.",
+        "Simon’s great flaw was that he could not see how serious his own debt was. He condemned sinners by pointing out their debt while trivialising, even denying, his own. We easily fall into the same flaw, pointing out others’ sins to show we are superior while being terribly short-sighted about our own."
+      ],
+      pray: "Lord Jesus, you are the great debt-canceller. Open our eyes to see how great our debt is, and how much greater your forgiveness is. We name our sins before you now and ask you to cancel our debt. And Lord, we ask that our church would grow to 75 households by the end of the year, as more people come to the one who cancels debts. In Jesus’ name, amen.",
+      ask: "What is the debt you need to name before God today and ask Jesus to cancel?"
+    },
+    {
+      t: "Forgiven Much, Loves Much",
+      read: "Luke 7:44–47 (CSB)",
+      body: [
+        "In Jesus’ day the roads were dirty and dusty and people wore sandals, so their feet would have been filthy when they entered a home. As host, Simon had no obligation to wash Jesus’ feet, but it would have been nice to give him water to clean them. This uninvited woman did the most hospitable thing imaginable. It was not her dinner, but she took on the service the host should have provided. Simon gave no kiss; she had not stopped kissing Jesus’ feet. Simon gave no olive oil; she went above and beyond with perfume. This woman loved Jesus far more than Simon did. Why?",
+        "“Therefore I tell you, her many sins have been forgiven; that’s why she loved much. But the one who is forgiven little, loves little.” She was not forgiven because she loved much. It is the other way around. She knew her many sins were forgiven, and that drove her extraordinary love and extravagant gift. Her gift was a celebration of being forgiven. Those who are forgiven little love little. There is little celebration, because they do not see the depth of their own sins.",
+        "If we have been forgiven much, we will love God much. We will long to be in his presence. We will serve him humbly, even at the risk of being humiliated. We will give generously, above and beyond, because what God has given us is far greater. But if we have been forgiven little, we will have little love for God and his people. We will be quick to judge others as sinners, and we will give little, because we would rather spend it on other things."
+      ],
+      pray: "Father, thank you that you have forgiven us much. Help us to see the depth of our sins and the greatness of your forgiveness, so that we love you much and serve and give above and beyond. And Lord, we pray for our move to the new School hall in 2027: provide what we need for our next step, and make us a church that loves generously those whom Jesus loves. In Jesus’ name, amen.",
+      ask: "What does your love say about your forgiveness before God? Do you love God much, or little?"
+    },
+    {
+      t: "Go in Peace",
+      read: "Luke 7:48–50 (CSB)",
+      body: [
+        "Jesus said to her, “Your sins are forgiven.” She was forgiven, so she loves God. Her love confirms that she is forgiven, which drives her to love him more. It is like a cycle: our love for God is driven by his forgiveness, and it is evidence that we have been forgiven. The others at the table asked, “Who is this man who even forgives sins?” Yes, Jesus can declare her forgiven, because she has faith in him, and her trust is justified. “Your faith has saved you. Go in peace.”",
+        "Her faith, her love and her recognition of forgiveness all go back to the people who “justified God” in verse 29, and to “wisdom is vindicated by all her children” in verse 35. This woman, with every Christian who has ever lived, declares that God is good, righteous and justified in saving sinners through Jesus. Her extravagant love proves two things: she is forgiven, and God is wise. Just as the skyscrapers of Dennis Poon prove that he is a good structural engineer, the love of wisdom’s children proves God’s wisdom right.",
+        "What does loving much look like at our church? It means teaching children, stapling companion booklets when no one is watching, and giving a glass of water to someone you haven’t met yet. It means being willing, like this woman, to be rejected and humiliated when you invite people to the Christmas concert. It means supporting your team even when you are not rostered on. It means generously loving those whom Jesus loves.",
+        "Don’t stay with the infants at Simon’s table; come with wisdom’s children to Jesus’ feet. Only as you come to him, loving him because you trust him and your debts are forgiven, will you find peace."
+      ],
+      pray: "Lord Jesus, thank you that you say to all who trust you, “Your faith has saved you. Go in peace.” Let our serving and giving prove that you are wise and that we are forgiven. And Lord, we pray for our Community Christmas Concert on 20 December: give us courage to invite people, even at the risk of being rejected, and draw them to the Prince of Peace. In Jesus’ name, amen.",
+      ask: "What does my serving and giving at church prove?"
+    }
+  ]
+},
 {
   id: "luke7-1-30",
   title: "When God Doesn’t Meet Our Expectations",
@@ -1785,6 +1878,122 @@ function chapterUrl(ref) {
   return "https://www.bible.com/bible/1713/" + code + "." + m[2] + ".CSB";
 }
 
+/* ---- Listen: read the day's devotion aloud with the browser's own voice ----
+   Reads the day's title, reflection, prayer and question. It does NOT read the Bible
+   passage: the reading link opens the Bible App, which has its own audio. */
+const TTS_ZH = /^zh/i.test(document.documentElement.lang);
+const TTS_T = TTS_ZH ? {
+  listen: "朗读今日灵修", pause: "暂停", resume: "继续", stop: "停止", speed: "语速",
+  rates: [["0.85", "慢"], ["1", "正常"], ["1.2", "快"]],
+  pray: "祷告。", reflect: "反思。",
+  note: "圣经经文：点上面的读经，在圣经应用程序中打开，可用其中的播放键收听经文录音。"
+} : {
+  listen: "Listen to today’s devotion", pause: "Pause", resume: "Resume", stop: "Stop", speed: "Speed",
+  rates: [["0.85", "Slower"], ["1", "Normal"], ["1.2", "Faster"]],
+  pray: "Pray.", reflect: "Reflect.",
+  note: "For the Bible reading itself, tap the reading above to open it in the Bible App and use its audio button."
+};
+const ttsSynth = window.speechSynthesis || null;
+const tts = { q: [], i: 0, gen: 0, sec: null, state: "idle", rate: parseFloat(store("tts-rate")) || 1 };
+
+function ttsSay(t) {
+  if (TTS_ZH) {
+    return t.replace(/(\d+)\s*[:：]\s*(\d+)\s*[–—-]\s*(\d+)/g, "$1章$2节至$3节")
+            .replace(/(\d+)\s*[:：]\s*(\d+)/g, "$1章$2节");
+  }
+  return t.replace(/\bvv\.\s?(\d)/g, "verses $1").replace(/\bv\.\s?(\d)/g, "verse $1")
+          .replace(/(\d+):(\d+)\s*[–—-]\s*(\d+)/g, "$1 verse $2 to $3")
+          .replace(/(\d+):(\d+)/g, "$1 verse $2");
+}
+function ttsParts(d) {
+  return [d.t.replace(/[.。！？!?]+$/, "") + (TTS_ZH ? "。" : "."), ...d.body, TTS_T.pray, d.pray, TTS_T.reflect, d.ask].map(ttsSay);
+}
+/* Short chunks: long utterances are cut off by some browsers. */
+function ttsChunks(parts) {
+  const max = TTS_ZH ? 90 : 200, out = [];
+  parts.forEach(t => {
+    const sents = t.replace(/([。！？；]|[.!?;]["”’)]*(?=\s))\s*/g, "$1|").split("|");
+    let cur = "";
+    sents.forEach(s => {
+      if (cur && (cur + s).length > max) { out.push(cur); cur = s; } else { cur += s; }
+    });
+    if (cur.trim()) out.push(cur);
+  });
+  return out.filter(x => x.trim());
+}
+function ttsVoice() {
+  const vs = ttsSynth.getVoices(), want = TTS_ZH ? ["zh-cn", "zh"] : ["en-au", "en-gb", "en"];
+  for (const p of want) {
+    const v = vs.find(v => v.lang && v.lang.replace("_", "-").toLowerCase().indexOf(p) === 0);
+    if (v) return v;
+  }
+  return null;
+}
+function ttsUI(sec, state) {
+  if (!sec) return;
+  const b = sec.querySelector(".listen"), s = sec.querySelector(".stop");
+  if (!b || !s) return;
+  b.querySelector("span").textContent = state === "playing" ? TTS_T.pause : state === "paused" ? TTS_T.resume : TTS_T.listen;
+  b.classList.toggle("playing", state !== "idle");
+  b.setAttribute("aria-pressed", state === "playing" ? "true" : "false");
+  s.hidden = state === "idle";
+}
+function ttsStop() {
+  tts.gen++;
+  if (ttsSynth) { ttsSynth.cancel(); if (ttsSynth.paused) ttsSynth.resume(); }
+  const sec = tts.sec;
+  tts.sec = null; tts.state = "idle"; tts.q = []; tts.i = 0;
+  ttsUI(sec, "idle");
+}
+function ttsNext(gen) {
+  if (gen !== tts.gen) return;
+  if (tts.i >= tts.q.length) { ttsStop(); return; }
+  const u = new SpeechSynthesisUtterance(tts.q[tts.i]);
+  const v = ttsVoice();
+  if (v) u.voice = v;
+  u.lang = v ? v.lang : (TTS_ZH ? "zh-CN" : "en-AU");
+  u.rate = tts.rate;
+  u.onend = () => { if (gen === tts.gen) { tts.i++; ttsNext(gen); } };
+  u.onerror = e => { if (gen === tts.gen && e.error !== "canceled" && e.error !== "interrupted") ttsStop(); };
+  ttsSynth.speak(u);
+}
+function wireListen(sec, d) {
+  sec.querySelector(".audionote").textContent = TTS_T.note;
+  const row = sec.querySelector(".listenrow");
+  if (!ttsSynth || typeof SpeechSynthesisUtterance === "undefined") { row.remove(); return; }
+  row.innerHTML =
+    '<button class="btn ghost listen" type="button" aria-pressed="false">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><span></span></button>' +
+    '<button class="btn ghost stop" type="button" hidden></button>' +
+    '<label class="speed"><span></span><select></select></label>';
+  const lb = row.querySelector(".listen"), st = row.querySelector(".stop"), sel = row.querySelector("select");
+  st.textContent = TTS_T.stop;
+  row.querySelector(".speed span").textContent = TTS_T.speed;
+  TTS_T.rates.forEach(r => {
+    const o = document.createElement("option");
+    o.value = r[0]; o.textContent = r[1];
+    if (parseFloat(r[0]) === tts.rate) o.selected = true;
+    sel.appendChild(o);
+  });
+  ttsUI(sec, "idle");
+  sel.onchange = () => {
+    tts.rate = parseFloat(sel.value) || 1;
+    store("tts-rate", String(tts.rate));
+    [].forEach.call(document.querySelectorAll(".listenrow select"), x => { x.value = sel.value; });
+  };
+  st.onclick = () => ttsStop();
+  lb.onclick = () => {
+    if (tts.sec === sec && tts.state === "playing") { ttsSynth.pause(); tts.state = "paused"; ttsUI(sec, "paused"); return; }
+    if (tts.sec === sec && tts.state === "paused") { ttsSynth.resume(); tts.state = "playing"; ttsUI(sec, "playing"); return; }
+    ttsStop();
+    tts.sec = sec; tts.state = "playing"; tts.q = ttsChunks(ttsParts(d)); tts.i = 0;
+    ttsUI(sec, "playing");
+    const g = tts.gen;
+    setTimeout(() => ttsNext(g), 60);
+  };
+}
+window.addEventListener("pagehide", () => { if (ttsSynth) ttsSynth.cancel(); });
+
 const DAYNAMES = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const MONTHS = ["January","February","March","April","May","June",
                 "July","August","September","October","November","December"];
@@ -1854,6 +2063,7 @@ function buildWeekSelect() {
 }
 
 function renderWeek() {
+  ttsStop();
   const w = WEEKS[wIdx];
   $("weekSel").value = wIdx;
   $("wTitle").textContent = w.title;
@@ -1897,6 +2107,7 @@ function renderWeek() {
       '<h2></h2>' +
       '<p class="day-date"></p>' +
       '<a class="readref" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0-3-1.5-6-1.5-9 0V5z"/><path d="M12 5v14"/></svg><span class="rr"></span><span class="rrgo" aria-hidden="true">&#8599;</span></a>' +
+      '<p class="audionote"></p><div class="listenrow"></div>' +
       '<div class="prose"></div>' +
       '<div class="block pray"><h3>Pray</h3><p class="pp"></p></div>' +
       '<div class="block three"><h3>Every day this week</h3><p class="tt"></p></div>' +
@@ -1914,6 +2125,7 @@ function renderWeek() {
     sec.querySelector(".pp").textContent = d.pray;
     sec.querySelector(".tt").textContent = w.three;
     sec.querySelector(".rf").textContent = d.ask;
+    wireListen(sec, d);
     sec.querySelector(".mark").onclick = () => {
       store(doneKey(w, i), isDone(w, i) ? "0" : "1");
       paint();
@@ -1925,6 +2137,7 @@ function renderWeek() {
 }
 
 function renderDay() {
+  ttsStop();
   const w = WEEKS[wIdx];
   dIdx = Math.max(0, Math.min(w.days.length - 1, dIdx));
   [].forEach.call($("days").children, (sec, i) => { sec.style.display = i === dIdx ? "" : "none"; });
