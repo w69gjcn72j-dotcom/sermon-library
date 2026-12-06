@@ -4,7 +4,8 @@ and drop any public sermon older than the two-year window. Never touches index.h
 
 Usage: python3 add-library-sermon.py SITE_DIR SERMON_JSON [--today YYYY-MM-DD]
 
-SERMON_JSON: {"passage": "Luke 7:31–50", "title": "...", "date": "2026-12-06",
+SERMON_JSON: {"passage": "Luke 7:31–50", "title": "...", "date": "2026-12-06", "preacher": "Rev Jerry Zhu" (optional;
+              leave out or give David Yung for David's own sermons),
               "big_idea": "...", "summary": "...", "yt": "https://... or empty",
               "paragraphs": [{"kind": "heading"|"body", "text": "..."}, ...]}
 
@@ -111,9 +112,13 @@ def main():
                 it["page"] = newp
     slug = re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", re.sub(r"[’']", "", title.lower())))[:60] or "sermon"
     page = "%03d-%s.html" % (num, slug)
+    preacher = (spec.get("preacher") or "").strip()
+    guest = preacher and not re.search(r"david\s+yung", preacher, re.I)
+    short = re.sub(r"^(Rev(d)?\.?|Revd|Pastor|Dr\.?|Mr\.?|Ms\.?|Mrs\.?)\s+", "", preacher) if guest else ""
+    note = "(%s, %d)" % (short, preached.year) if guest else "(%d)" % preached.year
     yt = spec.get("yt", "") if str(spec.get("yt", "")).startswith("https://") else ""
-    new_html = '<div class="sermon-item" data-page="%s" data-date="%s"%s><div class="sermon-ref">%s</div><div class="sermon-name">%s <span class="note">(%d)</span></div></div>' % (
-        esc(page), long_date(preached), ' data-yt="%s"' % esc(yt) if yt else "", esc(passage), esc(title), preached.year)
+    new_html = '<div class="sermon-item" data-page="%s" data-date="%s"%s><div class="sermon-ref">%s</div><div class="sermon-name">%s <span class="note">%s</span></div></div>' % (
+        esc(page), long_date(preached), ' data-yt="%s"' % esc(yt) if yt else "", esc(passage), esc(title), esc(note))
     drop = {it["line"] for it in removed}
     ls = [l for i, l in enumerate(lines) if i not in drop]
     if add:
@@ -164,7 +169,7 @@ def main():
         if it["testament"] != test:
             test = it["testament"]; ctx.append("═══ %s ═══" % test.upper())
         if add and lines2[it["line"]].strip() == new_html:
-            e = dict(ref=hy(passage), title=title, tail=" (%d)" % preached.year,
+            e = dict(ref=hy(passage), title=title, tail=" " + note,
                      body="Big Idea: %s\n%s" % (spec["big_idea"].strip(), spec["summary"].strip()))
         else:
             e = match_entry(entries, it, usedE)
@@ -200,7 +205,7 @@ def main():
             paras = paras[1:]
         body = "\n".join("    <h2>%s</h2>" % esc(p["text"]) if p.get("kind") == "heading" else "    <p>%s</p>" % esc(p["text"]) for p in paras)
         pg = (head.rstrip() + "\n<body>\n<div class=\"wrap\">\n  <a class=\"back\" href=\"library.html\">← Sermon Library</a>\n"
-              "  <h1>%s</h1>\n  <div class=\"meta\">%s · <span class='note'>Preached at St Paul's Kogarah on %s</span></div>\n"
+              "  <h1>%s</h1>\n  <div class=\"meta\">%s · <span class='note'>Preached " + ("by %s " % esc(preacher) if guest else "") + "at St Paul's Kogarah on %s</span></div>\n"
               "  <div class=\"bigidea\"><b>Big Idea</b>%s</div>\n  <div class=\"ms\">\n%s\n  </div>\n"
               "  <footer>Soli Deo Gloria · <span>St Paul's Anglican Kogarah</span></footer>\n</div>\n</body>\n</html>\n") % (
             esc(title), esc(hy(passage)), long_date(preached), esc(spec["big_idea"].strip()), body)
