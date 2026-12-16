@@ -51,6 +51,9 @@ def describe(rel, src):
         d["app"] = PREFIX_APP[m.group(1)]
     elif not folder and (re.match(r"^\d{3}-", name) or name == "library.html"):
         d["app"] = "library"
+        if name == "library.html":                            # the library switches language in place too
+            d["lang"] = None
+            return d
     elif not folder and name.startswith("daily-devotions"):
         d["app"] = "devotions"
     elif not folder and name.startswith("seven-stars"):

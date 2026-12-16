@@ -17,7 +17,7 @@
 <title>Sermon Library — St Paul's Anglican Kogarah</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter+Tight:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -256,21 +256,27 @@
   footer { position: relative; z-index: 1; text-align: center; padding: 1.5rem; font-family: 'Inter Tight', sans-serif; font-size: 0.78rem; color: var(--cream-dim); border-top: 1px solid var(--line); letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.6; }
   footer span { color: var(--brass); }
   .sermon-body .preached { color: var(--brass); font-size: 0.85rem; letter-spacing: 0.04em; margin-bottom: 0.6rem; }
+
+  /* language: English / 简体中文, following the shared menu bar's switch */
+  html[data-lang="zh"] .en { display: none !important; }
+  html:not([data-lang="zh"]) .zh { display: none !important; }
+  html[data-lang="zh"] body { font-family: 'Noto Sans SC', 'Inter Tight', system-ui, sans-serif; }
+  html[data-lang="zh"] h1, html[data-lang="zh"] .book-name, html[data-lang="zh"] .sermon-name,
+  html[data-lang="zh"] .big-idea, html[data-lang="zh"] .header-verse { font-family: 'Noto Serif SC', 'Fraunces', serif; }
 </style>
-<script src="https://glorify.kogarah.church/shared/kog-shell.js" data-app="library" data-page-lang="en"></script>
+<script src="https://glorify.kogarah.church/shared/kog-shell.js" data-app="library"></script>
 </head>
 <body>
 
 <header>
-  <div class="eyebrow">Reformed&nbsp;&nbsp;·&nbsp;&nbsp;Evangelical&nbsp;&nbsp;·&nbsp;&nbsp;St Paul's Anglican Kogarah</div>
+  <div class="eyebrow"><span class="en">Reformed&nbsp;&nbsp;·&nbsp;&nbsp;Evangelical&nbsp;&nbsp;·&nbsp;&nbsp;St Paul's Anglican Kogarah</span><span class="zh" lang="zh-Hans">归正&nbsp;&nbsp;·&nbsp;&nbsp;福音派&nbsp;&nbsp;·&nbsp;&nbsp;高嘉华圣保罗圣公会</span></div>
   <h1>Seek <span class="amp">&amp;</span> Find</h1>
   <p class="header-verse">
-    "Ask, and it will be given to you; seek, and you will find; knock, and it will be opened to you."
-    <cite>— Matthew 7:7</cite>
+    <span class="en">"Ask, and it will be given to you; seek, and you will find; knock, and it will be opened to you." <cite>— Matthew 7:7</cite></span><span class="zh" lang="zh-Hans">“你们祈求，就给你们；寻找，就寻见；叩门，就给你们开门。” <cite>——马太福音 7:7</cite></span>
   </p>
   <p class="header-verse" style="margin-top:1rem; font-size:0.95rem;">
-    A library of 69 sermon manuscripts from St Paul's Anglican Kogarah, Genesis to Revelation.
-    Open a book, choose a sermon, and read its Big Idea and summary.
+    <span class="en">A library of 77 sermon manuscripts from St Paul's Anglican Kogarah, Genesis to Revelation.
+    Open a book, choose a sermon, and read its Big Idea and summary.</span><span class="zh" lang="zh-Hans">高嘉华圣保罗堂讲道文库，共 77 篇讲道（近两年）。打开一卷书，选择一篇讲道，阅读它的中心思想和摘要。</span>
   </p>
 </header>
 
@@ -278,213 +284,230 @@
 
   <section class="library">
     <div class="library-head" onclick="toggleLibrary()">
-      <div class="library-title">Sermon Library <span class="library-count">— 69 sources</span></div>
+      <div class="library-title"><span class="en">Sermon Library <span class="library-count">— 77 sources</span></span><span class="zh" lang="zh-Hans">讲道文库 <span class="library-count">— 共 77 篇</span></span></div>
       <div class="library-toggle" id="libToggle">▾</div>
     </div>
     <div class="library-body" id="libBody">
 
       <div class="testament-section">
-        <div class="testament-label">Old Testament</div>
+        <div class="testament-label"><span class="en">Old Testament</span><span class="zh" lang="zh-Hans">旧约</span></div>
         <div class="sermon-list">
           <div class="book-folder">
             <div class="book-head" onclick="toggleBook(this)">
               <span class="book-arrow">▸</span>
-              <span class="book-name">Genesis</span>
-              <span class="book-count">17 sermons</span>
+              <span class="book-name"><span class="en">Genesis</span><span class="zh" lang="zh-Hans">创世记</span></span>
+              <span class="book-count"><span class="en">19 sermons</span><span class="zh" lang="zh-Hans">19 篇</span></span>
             </div>
             <div class="book-body">
-            <div class="sermon-item" data-page="019-why-plead-for-the-wicked.html" data-date="2 March 2025" data-yt="https://www.youtube.com/watch?v=ErBYYxH_Vm4"><div class="sermon-ref">Genesis 18:16–33</div><div class="sermon-name">Why Plead for the Wicked?</div></div>
-            <div class="sermon-item" data-page="020-saving-a-righteous-coward.html" data-date="9 March 2025" data-yt="https://www.youtube.com/watch?v=DamIMc4WwVU"><div class="sermon-ref">Genesis 19:1–29</div><div class="sermon-name">Saving a Righteous Coward</div></div>
-            <div class="sermon-item" data-page="021-how-does-god-make-you-laugh.html" data-date="23 March 2025" data-yt="https://www.youtube.com/watch?v=7xOq97ZjQ_c"><div class="sermon-ref">Genesis 21:1–21</div><div class="sermon-name">How Does God Make You Laugh</div></div>
-            <div class="sermon-item" data-page="022-a-thirsty-faith-and-a-tree-planting-hope.html" data-date="30 March 2025" data-yt="https://www.youtube.com/watch?v=OigwJ5Meg38"><div class="sermon-ref">Genesis 21:22–34</div><div class="sermon-name">A Thirsty Faith and a Tree-Planting Hope</div></div>
-            <div class="sermon-item" data-page="023-god-will-provide-a-lamb.html" data-date="6 April 2025" data-yt="https://www.youtube.com/watch?v=096JTlk1bNg"><div class="sermon-ref">Genesis 22:1–23</div><div class="sermon-name">God Will Provide a Lamb</div></div>
-            <div class="sermon-item" data-page="024-the-last-mission-find-isaac-a-wife.html" data-date="27 April 2025" data-yt="https://www.youtube.com/watch?v=yD1CygnM4fs"><div class="sermon-ref">Genesis 24:1–27</div><div class="sermon-name">The Last Mission — Find Isaac a Wife</div></div>
-            <div class="sermon-item" data-page="025-our-desires-and-gods-free-choice.html" data-date="18 May 2025" data-yt="https://www.youtube.com/watch?v=NJSe6aKcUoA"><div class="sermon-ref">Genesis 25:1–34</div><div class="sermon-name">Our Desires and God's Free Choice</div></div>
-            <div class="sermon-item" data-page="026-dont-try-to-fix-gods-blessings.html" data-date="18 January 2026" data-yt="https://www.youtube.com/watch?v=t070UT9LkP4"><div class="sermon-ref">Genesis 27:1–46</div><div class="sermon-name">Don't Try to "Fix" God's Blessings</div></div>
-            <div class="sermon-item" data-page="027-the-god-of-the-fathers-and-the-sons-of-doubt.html" data-date="25 January 2026" data-yt="https://www.youtube.com/watch?v=ZzlY2WDrfBY"><div class="sermon-ref">Genesis 28:1–22</div><div class="sermon-name">The God of the Fathers and the Sons of Doubt</div></div>
-            <div class="sermon-item" data-page="028-the-one-true-love-for-the-unloved.html" data-date="1 February 2026" data-yt="https://www.youtube.com/watch?v=DmhFxT-t0Fo"><div class="sermon-ref">Genesis 29:1–30</div><div class="sermon-name">The One True Love for the Unloved</div></div>
-            <div class="sermon-item" data-page="029-following-gods-dream.html" data-date="8 February 2026" data-yt="https://www.youtube.com/watch?v=oOrEbFaEFlY"><div class="sermon-ref">Genesis 30–31</div><div class="sermon-name">Following God's Dream</div></div>
-            <div class="sermon-item" data-page="030-the-god-who-wrestles.html" data-date="15 February 2026" data-yt="https://www.youtube.com/watch?v=X152GbwKeO8"><div class="sermon-ref">Genesis 32:1–32</div><div class="sermon-name">The God Who Wrestles</div></div>
-            <div class="sermon-item" data-page="031-the-beauty-of-mercy-for-broken-families.html" data-date="10 May 2026" data-yt="https://www.youtube.com/watch?v=i0dWS5ZG-OE"><div class="sermon-ref">Genesis 43:1–34</div><div class="sermon-name">The Beauty of Mercy for Broken Families</div></div>
-            <div class="sermon-item" data-page="032-the-love-of-an-unfavoured-son.html" data-date="17 May 2026" data-yt="https://www.youtube.com/watch?v=EgVz9dxKXek"><div class="sermon-ref">Genesis 44:1–34</div><div class="sermon-name">The Love of an Unfavoured Son</div></div>
-            <div class="sermon-item" data-page="033-weeping-tears-of-joy.html" data-date="24 May 2026" data-yt="https://www.youtube.com/watch?v=1EhyLGBbcbA"><div class="sermon-ref">Genesis 45:1–28</div><div class="sermon-name">Weeping Tears of Joy <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="034-trust-god-and-cross-your-hands.html" data-date="7 June 2026" data-yt="https://www.youtube.com/watch?v=PeiFTvdOeIs"><div class="sermon-ref">Genesis 48:1–22</div><div class="sermon-name">Trust God and Cross Your Hands <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="035-fearless-faith-is-forgiving.html" data-date="14 June 2026" data-yt="https://www.youtube.com/watch?v=WhvEjp-eR54"><div class="sermon-ref">Genesis 50:1–26</div><div class="sermon-name">Fearless Faith Is Forgiving <span class="note">(2026)</span></div></div>
+            <div class="sermon-item" data-page="019-why-plead-for-the-wicked.html" data-date="2 March 2025" data-yt="https://www.youtube.com/watch?v=ErBYYxH_Vm4"><div class="sermon-ref"><span class="en">Genesis 18:16–33</span><span class="zh" lang="zh-Hans">创世记 18:16–33</span></div><div class="sermon-name"><span class="en">Why Plead for the Wicked?</span><span class="zh" lang="zh-Hans">为何为恶人代求？</span></div></div>
+            <div class="sermon-item" data-page="020-saving-a-righteous-coward.html" data-date="9 March 2025" data-yt="https://www.youtube.com/watch?v=DamIMc4WwVU"><div class="sermon-ref"><span class="en">Genesis 19:1–29</span><span class="zh" lang="zh-Hans">创世记 19:1–29</span></div><div class="sermon-name"><span class="en">Saving a Righteous Coward</span><span class="zh" lang="zh-Hans">拯救一个懦弱的义人</span></div></div>
+            <div class="sermon-item" data-page="023-how-does-god-make-you-laugh.html" data-date="23 March 2025" data-yt="https://www.youtube.com/watch?v=7xOq97ZjQ_c"><div class="sermon-ref"><span class="en">Genesis 21:1–21</span><span class="zh" lang="zh-Hans">创世记 21:1–21</span></div><div class="sermon-name"><span class="en">How Does God Make You Laugh</span><span class="zh" lang="zh-Hans">神怎样使你喜笑</span></div></div>
+            <div class="sermon-item" data-page="024-a-thirsty-faith-and-a-tree-planting-hope.html" data-date="30 March 2025" data-yt="https://www.youtube.com/watch?v=OigwJ5Meg38"><div class="sermon-ref"><span class="en">Genesis 21:22–34</span><span class="zh" lang="zh-Hans">创世记 21:22–34</span></div><div class="sermon-name"><span class="en">A Thirsty Faith and a Tree-Planting Hope</span><span class="zh" lang="zh-Hans">渴慕的信心与栽树的盼望</span></div></div>
+            <div class="sermon-item" data-page="025-god-will-provide-a-lamb.html" data-date="6 April 2025" data-yt="https://www.youtube.com/watch?v=096JTlk1bNg"><div class="sermon-ref"><span class="en">Genesis 22:1–23</span><span class="zh" lang="zh-Hans">创世记 22:1–23</span></div><div class="sermon-name"><span class="en">God Will Provide a Lamb</span><span class="zh" lang="zh-Hans">神必预备羊羔</span></div></div>
+            <div class="sermon-item" data-page="026-the-last-mission-find-isaac-a-wife.html" data-date="27 April 2025" data-yt="https://www.youtube.com/watch?v=yD1CygnM4fs"><div class="sermon-ref"><span class="en">Genesis 24:1–27</span><span class="zh" lang="zh-Hans">创世记 24:1–27</span></div><div class="sermon-name"><span class="en">The Last Mission — Find Isaac a Wife</span><span class="zh" lang="zh-Hans">最后的使命：为以撒娶妻</span></div></div>
+            <div class="sermon-item" data-page="027-our-desires-and-gods-free-choice.html" data-date="18 May 2025" data-yt="https://www.youtube.com/watch?v=NJSe6aKcUoA"><div class="sermon-ref"><span class="en">Genesis 25:1–34</span><span class="zh" lang="zh-Hans">创世记 25:1–34</span></div><div class="sermon-name"><span class="en">Our Desires and God's Free Choice</span><span class="zh" lang="zh-Hans">我们的欲望与神白白的拣选</span></div></div>
+            <div class="sermon-item" data-page="028-dont-try-to-fix-gods-blessings.html" data-date="18 January 2026" data-yt="https://www.youtube.com/watch?v=t070UT9LkP4"><div class="sermon-ref"><span class="en">Genesis 27:1–46</span><span class="zh" lang="zh-Hans">创世记 27:1–46</span></div><div class="sermon-name"><span class="en">Don't Try to "Fix" God's Blessings</span><span class="zh" lang="zh-Hans">不要试图“修补”神的祝福</span></div></div>
+            <div class="sermon-item" data-page="029-the-god-of-the-fathers-and-the-sons-of-doubt.html" data-date="25 January 2026" data-yt="https://www.youtube.com/watch?v=ZzlY2WDrfBY"><div class="sermon-ref"><span class="en">Genesis 28:1–22</span><span class="zh" lang="zh-Hans">创世记 28:1–22</span></div><div class="sermon-name"><span class="en">The God of the Fathers and the Sons of Doubt</span><span class="zh" lang="zh-Hans">列祖的神与疑惑之子</span></div></div>
+            <div class="sermon-item" data-page="030-the-one-true-love-for-the-unloved.html" data-date="1 February 2026" data-yt="https://www.youtube.com/watch?v=DmhFxT-t0Fo"><div class="sermon-ref"><span class="en">Genesis 29:1–30</span><span class="zh" lang="zh-Hans">创世记 29:1–30</span></div><div class="sermon-name"><span class="en">The One True Love for the Unloved</span><span class="zh" lang="zh-Hans">给不被爱者的唯一真爱</span></div></div>
+            <div class="sermon-item" data-page="031-following-gods-dream.html" data-date="8 February 2026" data-yt="https://www.youtube.com/watch?v=oOrEbFaEFlY"><div class="sermon-ref"><span class="en">Genesis 30–31</span><span class="zh" lang="zh-Hans">创世记 30–31</span></div><div class="sermon-name"><span class="en">Following God's Dream</span><span class="zh" lang="zh-Hans">跟随神的异象</span></div></div>
+            <div class="sermon-item" data-page="032-the-god-who-wrestles.html" data-date="15 February 2026" data-yt="https://www.youtube.com/watch?v=X152GbwKeO8"><div class="sermon-ref"><span class="en">Genesis 32:1–32</span><span class="zh" lang="zh-Hans">创世记 32:1–32</span></div><div class="sermon-name"><span class="en">The God Who Wrestles</span><span class="zh" lang="zh-Hans">与人摔跤的神</span></div></div>
+            <div class="sermon-item" data-page="033-the-beauty-of-mercy-for-broken-families.html" data-date="10 May 2026" data-yt="https://www.youtube.com/watch?v=i0dWS5ZG-OE"><div class="sermon-ref"><span class="en">Genesis 43:1–34</span><span class="zh" lang="zh-Hans">创世记 43:1–34</span></div><div class="sermon-name"><span class="en">The Beauty of Mercy for Broken Families</span><span class="zh" lang="zh-Hans">怜悯之美：给破碎的家庭</span></div></div>
+            <div class="sermon-item" data-page="034-the-love-of-an-unfavoured-son.html" data-date="17 May 2026" data-yt="https://www.youtube.com/watch?v=EgVz9dxKXek"><div class="sermon-ref"><span class="en">Genesis 44:1–34</span><span class="zh" lang="zh-Hans">创世记 44:1–34</span></div><div class="sermon-name"><span class="en">The Love of an Unfavoured Son</span><span class="zh" lang="zh-Hans">不受偏爱之子的爱</span></div></div>
+            <div class="sermon-item" data-page="035-weeping-tears-of-joy.html" data-date="24 May 2026" data-yt="https://www.youtube.com/watch?v=1EhyLGBbcbA"><div class="sermon-ref"><span class="en">Genesis 45:1–28</span><span class="zh" lang="zh-Hans">创世记 45:1–28</span></div><div class="sermon-name"><span class="en">Weeping Tears of Joy <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">喜极而泣 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="036-trust-god-and-cross-your-hands.html" data-date="7 June 2026" data-yt="https://www.youtube.com/watch?v=PeiFTvdOeIs"><div class="sermon-ref"><span class="en">Genesis 48:1–22</span><span class="zh" lang="zh-Hans">创世记 48:1–22</span></div><div class="sermon-name"><span class="en">Trust God and Cross Your Hands <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">信靠神，交叉你的双手 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="037-fearless-faith-is-forgiving.html" data-date="14 June 2026" data-yt="https://www.youtube.com/watch?v=WhvEjp-eR54"><div class="sermon-ref"><span class="en">Genesis 50:1–26</span><span class="zh" lang="zh-Hans">创世记 50:1–26</span></div><div class="sermon-name"><span class="en">Fearless Faith Is Forgiving <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">无惧的信心带来饶恕 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="021-the-righteousness-of-god-meets-the-righteousness-of-men.html" data-date="16 March 2025"><div class="sermon-ref"><span class="en">Genesis 20:1–18</span><span class="zh" lang="zh-Hans">创世记 20:1–18</span></div><div class="sermon-name"><span class="en">The Righteousness of God Meets the Righteousness of Men <span class="note">(guest preacher, 2025)</span></span><span class="zh" lang="zh-Hans">神的义遇见人的义 <span class="note">（客座讲道，2025）</span></span></div></div>
+            <div class="sermon-item" data-page="022-covenant-for-a-new-generation.html" data-date="25 May 2025"><div class="sermon-ref"><span class="en">Genesis 26:1–35</span><span class="zh" lang="zh-Hans">创世记 26:1–35</span></div><div class="sermon-name"><span class="en">Covenant for a New Generation <span class="note">(guest preacher, 2025)</span></span><span class="zh" lang="zh-Hans">给新世代的盟约 <span class="note">（客座讲道，2025）</span></span></div></div>
             </div>
           </div>
           <div class="book-folder">
             <div class="book-head" onclick="toggleBook(this)">
               <span class="book-arrow">▸</span>
-              <span class="book-name">Ruth</span>
-              <span class="book-count">1 sermon</span>
+              <span class="book-name"><span class="en">Ruth</span><span class="zh" lang="zh-Hans">路得记</span></span>
+              <span class="book-count"><span class="en">1 sermon</span><span class="zh" lang="zh-Hans">1 篇</span></span>
             </div>
             <div class="book-body">
-            <div class="sermon-item" data-page="037-how-a-bitter-mother-in-law-became-sweet-again.html" data-date="11 May 2025" data-yt="https://www.youtube.com/watch?v=dtQjsh2Qz60"><div class="sermon-ref">Ruth 4:9–17</div><div class="sermon-name">How a Bitter Mother-in-Law Became Sweet Again</div></div>
+            <div class="sermon-item" data-page="039-how-a-bitter-mother-in-law-became-sweet-again.html" data-date="11 May 2025" data-yt="https://www.youtube.com/watch?v=dtQjsh2Qz60"><div class="sermon-ref"><span class="en">Ruth 4:9–17</span><span class="zh" lang="zh-Hans">路得记 4:9–17</span></div><div class="sermon-name"><span class="en">How a Bitter Mother-in-Law Became Sweet Again</span><span class="zh" lang="zh-Hans">苦涩的婆婆如何重得甘甜</span></div></div>
             </div>
           </div>
           <div class="book-folder">
             <div class="book-head" onclick="toggleBook(this)">
               <span class="book-arrow">▸</span>
-              <span class="book-name">Psalms</span>
-              <span class="book-count">2 sermons</span>
+              <span class="book-name"><span class="en">Psalms</span><span class="zh" lang="zh-Hans">诗篇</span></span>
+              <span class="book-count"><span class="en">2 sermons</span><span class="zh" lang="zh-Hans">2 篇</span></span>
             </div>
             <div class="book-body">
-            <div class="sermon-item" data-page="046-the-911-psalm.html" data-date="19 January 2025" data-yt="https://www.youtube.com/watch?v=vrdu5C77FTY"><div class="sermon-ref">Psalm 91:1–16</div><div class="sermon-name">The 911 Psalm</div></div>
-            <div class="sermon-item" data-page="047-a-psalm-for-every-morning.html" data-date="26 January 2025" data-yt="https://www.youtube.com/watch?v=3VYwEgTY1gs"><div class="sermon-ref">Psalm 95:1–11</div><div class="sermon-name">A Psalm for Every Morning</div></div>
+            <div class="sermon-item" data-page="048-the-911-psalm.html" data-date="19 January 2025" data-yt="https://www.youtube.com/watch?v=vrdu5C77FTY"><div class="sermon-ref"><span class="en">Psalm 91:1–16</span><span class="zh" lang="zh-Hans">诗篇 91:1–16</span></div><div class="sermon-name"><span class="en">The 911 Psalm</span><span class="zh" lang="zh-Hans">九一一诗篇</span></div></div>
+            <div class="sermon-item" data-page="049-a-psalm-for-every-morning.html" data-date="26 January 2025" data-yt="https://www.youtube.com/watch?v=3VYwEgTY1gs"><div class="sermon-ref"><span class="en">Psalm 95:1–11</span><span class="zh" lang="zh-Hans">诗篇 95:1–11</span></div><div class="sermon-name"><span class="en">A Psalm for Every Morning</span><span class="zh" lang="zh-Hans">每天早晨的诗篇</span></div></div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="testament-section">
-        <div class="testament-label">New Testament</div>
+        <div class="testament-label"><span class="en">New Testament</span><span class="zh" lang="zh-Hans">新约</span></div>
         <div class="sermon-list">
           <div class="book-folder">
             <div class="book-head" onclick="toggleBook(this)">
               <span class="book-arrow">▸</span>
-              <span class="book-name">Matthew</span>
-              <span class="book-count">5 sermons</span>
+              <span class="book-name"><span class="en">Matthew</span><span class="zh" lang="zh-Hans">马太福音</span></span>
+              <span class="book-count"><span class="en">5 sermons</span><span class="zh" lang="zh-Hans">5 篇</span></span>
             </div>
             <div class="book-body">
-            <div class="sermon-item" data-page="056-abandon-your-throne-to-worship-the-king.html" data-date="25 December 2025"><div class="sermon-ref">Matthew 2:1–15</div><div class="sermon-name">Abandon Your Throne to Worship the King <span class="note">(Christmas 2025)</span></div></div>
-            <div class="sermon-item" data-page="059-the-mad-fear-of-losing.html" data-date="28 December 2025" data-yt="https://www.youtube.com/watch?v=CCyBIMkyGHQ"><div class="sermon-ref">Matthew 2:16–23</div><div class="sermon-name">The Mad Fear of Losing <span class="note">(2025)</span></div></div>
-            <div class="sermon-item" data-page="063-true-sons-reflect-the-father-who-forgives.html" data-date="7 September 2025"><div class="sermon-ref">Matthew 6:9–14</div><div class="sermon-name">True Sons Reflect the Father Who Forgives</div></div>
-            <div class="sermon-item" data-page="066-the-keys-of-the-unstoppable-church.html" data-date="2 November 2025" data-yt="https://www.youtube.com/watch?v=dSic8vqFnhI"><div class="sermon-ref">Matthew 16:13–20</div><div class="sermon-name">The Keys of the Unstoppable Church</div></div>
-            <div class="sermon-item" data-page="068-come-to-the-wedding-of-the-kings-son.html" data-date="6 September 2026" data-yt="https://www.youtube.com/watch?v=sPRiADGY-VY"><div class="sermon-ref">Matthew 22:1–14</div><div class="sermon-name">Come to the Wedding of the King's Son <span class="note">(2026)</span></div></div>
+            <div class="sermon-item" data-page="058-abandon-your-throne-to-worship-the-king.html" data-date="25 December 2025"><div class="sermon-ref"><span class="en">Matthew 2:1–15</span><span class="zh" lang="zh-Hans">马太福音 2:1–15</span></div><div class="sermon-name"><span class="en">Abandon Your Throne to Worship the King <span class="note">(Christmas 2025)</span></span><span class="zh" lang="zh-Hans">放下你的宝座，敬拜君王 <span class="note">（2025年圣诞节）</span></span></div></div>
+            <div class="sermon-item" data-page="061-the-mad-fear-of-losing.html" data-date="28 December 2025" data-yt="https://www.youtube.com/watch?v=CCyBIMkyGHQ"><div class="sermon-ref"><span class="en">Matthew 2:16–23</span><span class="zh" lang="zh-Hans">马太福音 2:16–23</span></div><div class="sermon-name"><span class="en">The Mad Fear of Losing <span class="note">(2025)</span></span><span class="zh" lang="zh-Hans">害怕失去的疯狂 <span class="note">（2025）</span></span></div></div>
+            <div class="sermon-item" data-page="065-true-sons-reflect-the-father-who-forgives.html" data-date="7 September 2025"><div class="sermon-ref"><span class="en">Matthew 6:9–14</span><span class="zh" lang="zh-Hans">马太福音 6:9–14</span></div><div class="sermon-name"><span class="en">True Sons Reflect the Father Who Forgives</span><span class="zh" lang="zh-Hans">真儿子活出赦免人的天父</span></div></div>
+            <div class="sermon-item" data-page="068-the-keys-of-the-unstoppable-church.html" data-date="2 November 2025" data-yt="https://www.youtube.com/watch?v=dSic8vqFnhI"><div class="sermon-ref"><span class="en">Matthew 16:13–20</span><span class="zh" lang="zh-Hans">马太福音 16:13–20</span></div><div class="sermon-name"><span class="en">The Keys of the Unstoppable Church</span><span class="zh" lang="zh-Hans">势不可挡的教会与天国的钥匙</span></div></div>
+            <div class="sermon-item" data-page="070-come-to-the-wedding-of-the-kings-son.html" data-date="6 September 2026" data-yt="https://www.youtube.com/watch?v=sPRiADGY-VY"><div class="sermon-ref"><span class="en">Matthew 22:1–14</span><span class="zh" lang="zh-Hans">马太福音 22:1–14</span></div><div class="sermon-name"><span class="en">Come to the Wedding of the King's Son <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">来赴王子的婚筵 <span class="note">（2026）</span></span></div></div>
             </div>
           </div>
           <div class="book-folder">
             <div class="book-head" onclick="toggleBook(this)">
               <span class="book-arrow">▸</span>
-              <span class="book-name">Luke</span>
-              <span class="book-count">10 sermons</span>
+              <span class="book-name"><span class="en">Luke</span><span class="zh" lang="zh-Hans">路加福音</span></span>
+              <span class="book-count"><span class="en">10 sermons</span><span class="zh" lang="zh-Hans">10 篇</span></span>
             </div>
             <div class="book-body">
-            <div class="sermon-item" data-page="093-joy-to-the-world.html" data-date="25 December 2024" data-yt="https://www.youtube.com/watch?v=G8yxObbNUhg"><div class="sermon-ref">Luke 2:25–38</div><div class="sermon-name">Joy to the World <span class="note">(Christmas 2024)</span></div></div>
-            <div class="sermon-item" data-page="095-beware-the-friendly-advice-of-the-devil.html" data-date="18 October 2026" data-yt="https://www.youtube.com/watch?v=R1bNRtJhxEk"><div class="sermon-ref">Luke 4:1–15</div><div class="sermon-name">Beware the Friendly Advice of the Devil <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="096-doctor-jesus-heal-yourself.html" data-date="25 October 2026" data-yt="https://www.youtube.com/watch?v=3D7FNMaZeCM"><div class="sermon-ref">Luke 4:16–44</div><div class="sermon-name">Doctor Jesus, Heal Yourself <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="097-from-paradox-to-doxology.html" data-date="1 November 2026" data-yt="https://www.youtube.com/watch?v=RYahJhFtVVg"><div class="sermon-ref">Luke 5:1–26</div><div class="sermon-name">From Paradox to Doxology <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="098-a-new-way-to-repent.html" data-date="8 November 2026"><div class="sermon-ref">Luke 5:27–39</div><div class="sermon-name">A New Way to Repent <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="099-the-lord-of-rest-prayer-and-mercy.html" data-date="15 November 2026"><div class="sermon-ref">Luke 6:1–19</div><div class="sermon-name">The Lord of Rest, Prayer and Mercy <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="100-an-upside-down-world-a-solid-foundation.html" data-date="22 November 2026"><div class="sermon-ref">Luke 6:20–49</div><div class="sermon-name">An Upside-Down World, a Solid Foundation <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="101-when-god-doesnt-meet-our-expectations.html" data-date="29 November 2026"><div class="sermon-ref">Luke 7:1–30</div><div class="sermon-name">When God Doesn't Meet Our Expectations <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="102-the-proof-of-gods-wisdom-and-our-forgiveness.html" data-date="6 December 2026"><div class="sermon-ref">Luke 7:31–50</div><div class="sermon-name">The Proof of God's Wisdom and Our Forgiveness <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="103-hearing-the-word-of-god.html" data-date="13 December 2026"><div class="sermon-ref">Luke 8:1–21</div><div class="sermon-name">Hearing the Word of God <span class="note">(Bishop Michael Stead, Confirmation 2026)</span></div></div>
+            <div class="sermon-item" data-page="095-joy-to-the-world.html" data-date="25 December 2024" data-yt="https://www.youtube.com/watch?v=G8yxObbNUhg"><div class="sermon-ref"><span class="en">Luke 2:25–38</span><span class="zh" lang="zh-Hans">路加福音 2:25–38</span></div><div class="sermon-name"><span class="en">Joy to the World <span class="note">(Christmas 2024)</span></span><span class="zh" lang="zh-Hans">普世欢腾 <span class="note">（2024年圣诞节）</span></span></div></div>
+            <div class="sermon-item" data-page="097-beware-the-friendly-advice-of-the-devil.html" data-date="18 October 2026" data-yt="https://www.youtube.com/watch?v=R1bNRtJhxEk"><div class="sermon-ref"><span class="en">Luke 4:1–15</span><span class="zh" lang="zh-Hans">路加福音 4:1–15</span></div><div class="sermon-name"><span class="en">Beware the Friendly Advice of the Devil <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">当心魔鬼的“友善建议” <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="098-doctor-jesus-heal-yourself.html" data-date="25 October 2026" data-yt="https://www.youtube.com/watch?v=3D7FNMaZeCM"><div class="sermon-ref"><span class="en">Luke 4:16–44</span><span class="zh" lang="zh-Hans">路加福音 4:16–44</span></div><div class="sermon-name"><span class="en">Doctor Jesus, Heal Yourself <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">医生，医治你自己吧 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="099-from-paradox-to-doxology.html" data-date="1 November 2026" data-yt="https://www.youtube.com/watch?v=RYahJhFtVVg"><div class="sermon-ref"><span class="en">Luke 5:1–26</span><span class="zh" lang="zh-Hans">路加福音 5:1–26</span></div><div class="sermon-name"><span class="en">From Paradox to Doxology <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">从悖论到颂赞 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="100-a-new-way-to-repent.html" data-date="8 November 2026"><div class="sermon-ref"><span class="en">Luke 5:27–39</span><span class="zh" lang="zh-Hans">路加福音 5:27–39</span></div><div class="sermon-name"><span class="en">A New Way to Repent <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">悔改的新方式 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="101-the-lord-of-rest-prayer-and-mercy.html" data-date="15 November 2026"><div class="sermon-ref"><span class="en">Luke 6:1–19</span><span class="zh" lang="zh-Hans">路加福音 6:1–19</span></div><div class="sermon-name"><span class="en">The Lord of Rest, Prayer and Mercy <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">安息、祷告与怜悯的主 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="102-an-upside-down-world-a-solid-foundation.html" data-date="22 November 2026"><div class="sermon-ref"><span class="en">Luke 6:20–49</span><span class="zh" lang="zh-Hans">路加福音 6:20–49</span></div><div class="sermon-name"><span class="en">An Upside-Down World, a Solid Foundation <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">颠倒的世界，坚固的根基 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="103-when-god-doesnt-meet-our-expectations.html" data-date="29 November 2026"><div class="sermon-ref"><span class="en">Luke 7:1–30</span><span class="zh" lang="zh-Hans">路加福音 7:1–30</span></div><div class="sermon-name"><span class="en">When God Doesn't Meet Our Expectations <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">当神不符合我们的期待 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="104-the-proof-of-gods-wisdom-and-our-forgiveness.html" data-date="6 December 2026"><div class="sermon-ref"><span class="en">Luke 7:31–50</span><span class="zh" lang="zh-Hans">路加福音 7:31–50</span></div><div class="sermon-name"><span class="en">The Proof of God's Wisdom and Our Forgiveness <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">神智慧的明证，我们蒙赦的凭据 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="105-hearing-the-word-of-god.html" data-date="13 December 2026"><div class="sermon-ref"><span class="en">Luke 8:1–21</span><span class="zh" lang="zh-Hans">路加福音 8:1–21</span></div><div class="sermon-name"><span class="en">Hearing the Word of God <span class="note">(Bishop Michael Stead, Confirmation 2026)</span></span><span class="zh" lang="zh-Hans">听神的道 <span class="note">（史德主教，2026年坚振礼）</span></span></div></div>
             </div>
           </div>
           <div class="book-folder">
             <div class="book-head" onclick="toggleBook(this)">
               <span class="book-arrow">▸</span>
-              <span class="book-name">John</span>
-              <span class="book-count">6 sermons</span>
+              <span class="book-name"><span class="en">John</span><span class="zh" lang="zh-Hans">约翰福音</span></span>
+              <span class="book-count"><span class="en">9 sermons</span><span class="zh" lang="zh-Hans">9 篇</span></span>
             </div>
             <div class="book-body">
-            <div class="sermon-item" data-page="125-shine-bright-like-a-follower-of-jesus.html" data-date="27 September 2026"><div class="sermon-ref">John 8:12–20</div><div class="sermon-name">Shine Bright Like a Follower of Jesus <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="145-joy-jesus-prayer-for-his-own-in-an-unholy-world.html" data-date="29 December 2024" data-yt="https://www.youtube.com/watch?v=ZKOohnQPmew"><div class="sermon-ref">John 17:9–19</div><div class="sermon-name">Joy: Jesus' Prayer for His Own in an Unholy World <span class="note">(2024)</span></div></div>
-            <div class="sermon-item" data-page="146-trust-christ-in-crises.html" data-date="14 September 2025" data-yt="https://www.youtube.com/watch?v=ZDQIZGi-DdE"><div class="sermon-ref">John 18:1–14</div><div class="sermon-name">Trust Christ in Crises</div></div>
-            <div class="sermon-item" data-page="147-proclaim-the-kings-gospel.html" data-date="28 September 2025" data-yt="https://www.youtube.com/watch?v=Oo7MgPY6f1U"><div class="sermon-ref">John 19:1–42</div><div class="sermon-name">Proclaim the King's Gospel</div></div>
-            <div class="sermon-item" data-page="149-the-risen-christ-challenges-our-tears-and-our-fears.html" data-date="5 October 2025"><div class="sermon-ref">John 20:11–23</div><div class="sermon-name">The Risen Christ Challenges Our Tears and Fears</div></div>
-            <div class="sermon-item" data-page="152-breakfast-with-the-risen-christ.html" data-date="12 October 2025" data-yt="https://www.youtube.com/watch?v=_YuJfMoOq5Y"><div class="sermon-ref">John 21:1–25</div><div class="sermon-name">Breakfast with the Risen Christ</div></div>
+            <div class="sermon-item" data-page="127-shine-bright-like-a-follower-of-jesus.html" data-date="27 September 2026"><div class="sermon-ref"><span class="en">John 8:12–20</span><span class="zh" lang="zh-Hans">约翰福音 8:12–20</span></div><div class="sermon-name"><span class="en">Shine Bright Like a Follower of Jesus <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">作耶稣的跟随者，闪耀发光 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="147-joy-jesus-prayer-for-his-own-in-an-unholy-world.html" data-date="29 December 2024" data-yt="https://www.youtube.com/watch?v=ZKOohnQPmew"><div class="sermon-ref"><span class="en">John 17:9–19</span><span class="zh" lang="zh-Hans">约翰福音 17:9–19</span></div><div class="sermon-name"><span class="en">Joy: Jesus' Prayer for His Own in an Unholy World <span class="note">(2024)</span></span><span class="zh" lang="zh-Hans">喜乐：耶稣为在不圣洁世界中属祂的人祷告 <span class="note">（2024）</span></span></div></div>
+            <div class="sermon-item" data-page="148-trust-christ-in-crises.html" data-date="14 September 2025" data-yt="https://www.youtube.com/watch?v=ZDQIZGi-DdE"><div class="sermon-ref"><span class="en">John 18:1–14</span><span class="zh" lang="zh-Hans">约翰福音 18:1–14</span></div><div class="sermon-name"><span class="en">Trust Christ in Crises</span><span class="zh" lang="zh-Hans">在危机中信靠基督</span></div></div>
+            <div class="sermon-item" data-page="149-proclaim-the-kings-gospel.html" data-date="28 September 2025" data-yt="https://www.youtube.com/watch?v=Oo7MgPY6f1U"><div class="sermon-ref"><span class="en">John 19:1–42</span><span class="zh" lang="zh-Hans">约翰福音 19:1–42</span></div><div class="sermon-name"><span class="en">Proclaim the King's Gospel</span><span class="zh" lang="zh-Hans">宣扬君王的福音</span></div></div>
+            <div class="sermon-item" data-page="153-the-risen-christ-challenges-our-tears-and-our-fears.html" data-date="5 October 2025"><div class="sermon-ref"><span class="en">John 20:11–23</span><span class="zh" lang="zh-Hans">约翰福音 20:11–23</span></div><div class="sermon-name"><span class="en">The Risen Christ Challenges Our Tears and Fears</span><span class="zh" lang="zh-Hans">复活的基督挑战我们的眼泪和恐惧</span></div></div>
+            <div class="sermon-item" data-page="156-breakfast-with-the-risen-christ.html" data-date="12 October 2025" data-yt="https://www.youtube.com/watch?v=_YuJfMoOq5Y"><div class="sermon-ref"><span class="en">John 21:1–25</span><span class="zh" lang="zh-Hans">约翰福音 21:1–25</span></div><div class="sermon-name"><span class="en">Breakfast with the Risen Christ</span><span class="zh" lang="zh-Hans">与复活的基督共进早餐</span></div></div>
+            <div class="sermon-item" data-page="150-it-is-finished.html" data-date="18 April 2025"><div class="sermon-ref"><span class="en">John 19:1–30</span><span class="zh" lang="zh-Hans">约翰福音 19:1–30</span></div><div class="sermon-name"><span class="en">It Is Finished <span class="note">(Peter Chan, 2025)</span></span><span class="zh" lang="zh-Hans">成了 <span class="note">（Peter Chan，2025）</span></span></div></div>
+            <div class="sermon-item" data-page="151-what-jesus-left-behind-in-the-grave.html" data-date="20 April 2025"><div class="sermon-ref"><span class="en">John 20:1–10</span><span class="zh" lang="zh-Hans">约翰福音 20:1–10</span></div><div class="sermon-name"><span class="en">What Jesus Left Behind in the Grave <span class="note">(2025)</span></span><span class="zh" lang="zh-Hans">耶稣留在坟墓里的东西 <span class="note">（2025）</span></span></div></div>
+            <div class="sermon-item" data-page="268-an-irreplaceable-hope.html" data-date="25 December 2025"><div class="sermon-ref"><span class="en">John 1:14</span><span class="zh" lang="zh-Hans">约翰福音 1:14</span></div><div class="sermon-name"><span class="en">An Irreplaceable Hope <span class="note">(guest preacher, 2025)</span></span><span class="zh" lang="zh-Hans">不可替代的盼望 <span class="note">（客座讲道，2025）</span></span></div></div>
             </div>
           </div>
           <div class="book-folder">
             <div class="book-head" onclick="toggleBook(this)">
               <span class="book-arrow">▸</span>
-              <span class="book-name">Acts</span>
-              <span class="book-count">8 sermons</span>
+              <span class="book-name"><span class="en">Acts</span><span class="zh" lang="zh-Hans">使徒行传</span></span>
+              <span class="book-count"><span class="en">9 sermons</span><span class="zh" lang="zh-Hans">9 篇</span></span>
             </div>
             <div class="book-body">
-            <div class="sermon-item" data-page="165-fall-before-jesus-and-be-raised-to-proclaim-his-glorious-nam.html" data-date="1 June 2025" data-yt="https://www.youtube.com/watch?v=SdXAxgbRQFs"><div class="sermon-ref">Acts 9:1–25</div><div class="sermon-name">Fall Before Jesus and Proclaim His Glorious Name</div></div>
-            <div class="sermon-item" data-page="166-stop-saying-no-to-god.html" data-date="22 June 2025" data-yt="https://www.youtube.com/watch?v=2twkVJ8yMDc"><div class="sermon-ref">Acts 11:1–18</div><div class="sermon-name">Stop Saying 'No' to God</div></div>
-            <div class="sermon-item" data-page="167-the-last-mission-behold-the-grace-of-god.html" data-date="29 June 2025" data-yt="https://www.youtube.com/watch?v=eTDvULzsOwE"><div class="sermon-ref">Acts 11:19–30</div><div class="sermon-name">Behold the Grace of God</div></div>
-            <div class="sermon-item" data-page="168-how-to-respond-to-unbelieving-toxicity.html" data-date="20 July 2025" data-yt="https://www.youtube.com/watch?v=iddi0W9--JQ"><div class="sermon-ref">Acts 14:1–7</div><div class="sermon-name">How to Respond to Unbelieving Toxicity</div></div>
-            <div class="sermon-item" data-page="169-the-purpose-of-joy-in-life.html" data-date="27 July 2025"><div class="sermon-ref">Acts 14:8–20</div><div class="sermon-name">The Purpose of Joy in Life</div></div>
-            <div class="sermon-item" data-page="170-by-gods-grace-take-the-long-way-home.html" data-date="3 August 2025" data-yt="https://www.youtube.com/watch?v=d1XXsYMAYVI"><div class="sermon-ref">Acts 14:21–28</div><div class="sermon-name">By God's Grace, Take the Long Way Home</div></div>
-            <div class="sermon-item" data-page="171-the-jerusalem-council.html" data-date="10 August 2025"><div class="sermon-ref">Acts 15:1–29</div><div class="sermon-name">The Jerusalem Council</div></div>
-            <div class="sermon-item" data-page="172-dont-run-from-the-fires-of-conflicts.html" data-date="17 August 2025" data-yt="https://www.youtube.com/watch?v=cft7TW4sS84"><div class="sermon-ref">Acts 15:30–41</div><div class="sermon-name">Don't Run from the Fires of Conflicts</div></div>
+            <div class="sermon-item" data-page="169-fall-before-jesus-and-be-raised-to-proclaim-his-glorious-nam.html" data-date="1 June 2025" data-yt="https://www.youtube.com/watch?v=SdXAxgbRQFs"><div class="sermon-ref"><span class="en">Acts 9:1–25</span><span class="zh" lang="zh-Hans">使徒行传 9:1–25</span></div><div class="sermon-name"><span class="en">Fall Before Jesus and Proclaim His Glorious Name</span><span class="zh" lang="zh-Hans">俯伏在耶稣面前，被兴起传扬祂荣耀的名</span></div></div>
+            <div class="sermon-item" data-page="170-stop-saying-no-to-god.html" data-date="22 June 2025" data-yt="https://www.youtube.com/watch?v=2twkVJ8yMDc"><div class="sermon-ref"><span class="en">Acts 11:1–18</span><span class="zh" lang="zh-Hans">使徒行传 11:1–18</span></div><div class="sermon-name"><span class="en">Stop Saying 'No' to God</span><span class="zh" lang="zh-Hans">不要再对神说不</span></div></div>
+            <div class="sermon-item" data-page="171-the-last-mission-behold-the-grace-of-god.html" data-date="29 June 2025" data-yt="https://www.youtube.com/watch?v=eTDvULzsOwE"><div class="sermon-ref"><span class="en">Acts 11:19–30</span><span class="zh" lang="zh-Hans">使徒行传 11:19–30</span></div><div class="sermon-name"><span class="en">Behold the Grace of God</span><span class="zh" lang="zh-Hans">最后的使命：看哪，神的恩典</span></div></div>
+            <div class="sermon-item" data-page="172-how-to-respond-to-unbelieving-toxicity.html" data-date="20 July 2025" data-yt="https://www.youtube.com/watch?v=iddi0W9--JQ"><div class="sermon-ref"><span class="en">Acts 14:1–7</span><span class="zh" lang="zh-Hans">使徒行传 14:1–7</span></div><div class="sermon-name"><span class="en">How to Respond to Unbelieving Toxicity</span><span class="zh" lang="zh-Hans">如何回应不信之人的恶毒</span></div></div>
+            <div class="sermon-item" data-page="173-the-purpose-of-joy-in-life.html" data-date="27 July 2025"><div class="sermon-ref"><span class="en">Acts 14:8–20</span><span class="zh" lang="zh-Hans">使徒行传 14:8–20</span></div><div class="sermon-name"><span class="en">The Purpose of Joy in Life</span><span class="zh" lang="zh-Hans">人生中喜乐的目的</span></div></div>
+            <div class="sermon-item" data-page="174-by-gods-grace-take-the-long-way-home.html" data-date="3 August 2025" data-yt="https://www.youtube.com/watch?v=d1XXsYMAYVI"><div class="sermon-ref"><span class="en">Acts 14:21–28</span><span class="zh" lang="zh-Hans">使徒行传 14:21–28</span></div><div class="sermon-name"><span class="en">By God's Grace, Take the Long Way Home</span><span class="zh" lang="zh-Hans">靠着神的恩典，绕远路回家</span></div></div>
+            <div class="sermon-item" data-page="175-the-jerusalem-council.html" data-date="10 August 2025"><div class="sermon-ref"><span class="en">Acts 15:1–29</span><span class="zh" lang="zh-Hans">使徒行传 15:1–29</span></div><div class="sermon-name"><span class="en">The Jerusalem Council</span><span class="zh" lang="zh-Hans">耶路撒冷会议</span></div></div>
+            <div class="sermon-item" data-page="176-dont-run-from-the-fires-of-conflicts.html" data-date="17 August 2025" data-yt="https://www.youtube.com/watch?v=cft7TW4sS84"><div class="sermon-ref"><span class="en">Acts 15:30–41</span><span class="zh" lang="zh-Hans">使徒行传 15:30–41</span></div><div class="sermon-name"><span class="en">Don't Run from the Fires of Conflicts</span><span class="zh" lang="zh-Hans">不要逃避冲突的火</span></div></div>
+            <div class="sermon-item" data-page="177-hearts-for-the-gospel-part-2.html" data-date="24 August 2025"><div class="sermon-ref"><span class="en">Acts 16:1–15</span><span class="zh" lang="zh-Hans">使徒行传 16:1–15</span></div><div class="sermon-name"><span class="en">Hearts for the Gospel (Part 2) <span class="note">(Arya Darmaputra, 2025)</span></span><span class="zh" lang="zh-Hans">为福音而活的心（下） <span class="note">（Arya Darmaputra，2025）</span></span></div></div>
             </div>
           </div>
           <div class="book-folder">
             <div class="book-head" onclick="toggleBook(this)">
               <span class="book-arrow">▸</span>
-              <span class="book-name">Romans</span>
-              <span class="book-count">9 sermons</span>
+              <span class="book-name"><span class="en">Romans</span><span class="zh" lang="zh-Hans">罗马书</span></span>
+              <span class="book-count"><span class="en">9 sermons</span><span class="zh" lang="zh-Hans">9 篇</span></span>
             </div>
             <div class="book-body">
-            <div class="sermon-item" data-page="174-the-roman-road-the-eager-servant-proclaims-gods-gospel.html" data-date="21 June 2026" data-yt="https://www.youtube.com/watch?v=mDA_U0ua5dg"><div class="sermon-ref">Romans 1:1–15</div><div class="sermon-name">The Roman Road: The Eager Servant Proclaims God's Gospel <span class="note">(nursing home)</span></div></div>
-            <div class="sermon-item" data-page="175-pauls-longing-for-the-faithful-roman-church.html" data-date="20 November 2025"><div class="sermon-ref">Romans 1:8–15</div><div class="sermon-name">Paul's Longing for the Faithful Roman Church</div></div>
-            <div class="sermon-item" data-page="176-the-gospel-the-power-of-god-and-the-righteousness-of-god.html" data-date="28 June 2026" data-yt="https://www.youtube.com/watch?v=96PkQjqBfo8"><div class="sermon-ref">Romans 1:16–17</div><div class="sermon-name">The Gospel: The Power of God and the Righteousness of God <span class="note">(nursing home)</span></div></div>
-            <div class="sermon-item" data-page="177-the-righteous-god-who-reveals-and-justifies.html" data-date="5 July 2026" data-yt="https://www.youtube.com/watch?v=1tK_ZvVvs2c"><div class="sermon-ref">Romans 1:18–32</div><div class="sermon-name">The Righteous God Who Reveals and Justifies <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="178-inexcusable-in-gods-righteous-judgement.html" data-date="12 July 2026" data-yt="https://www.youtube.com/watch?v=sxMnANASqrc"><div class="sermon-ref">Romans 2:1–16</div><div class="sermon-name">Inexcusable in God's Righteous Judgement <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="179-the-hypocrite-and-the-heart.html" data-date="19 July 2026" data-yt="https://www.youtube.com/watch?v=MDFD8IJrG0M"><div class="sermon-ref">Romans 2:17–3:8</div><div class="sermon-name">The Hypocrite and the Heart <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="180-the-sinner-in-the-mirror.html" data-date="26 July 2026" data-yt="https://www.youtube.com/watch?v=A_574W3BRbg"><div class="sermon-ref">Romans 3:9–20</div><div class="sermon-name">The Sinner in the Mirror <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="182-how-can-god-forgive-and-still-be-good.html" data-date="2 August 2026" data-yt="https://www.youtube.com/watch?v=8WpXbCfxHCc"><div class="sermon-ref">Romans 3:21–31</div><div class="sermon-name">How Can God Forgive and Still Be Good? <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="184-hope-against-hope.html" data-date="9 August 2026" data-yt="https://www.youtube.com/watch?v=9vPz7bo3Et0"><div class="sermon-ref">Romans 4:1–25</div><div class="sermon-name">Hope Against Hope <span class="note">(2026)</span></div></div>
+            <div class="sermon-item" data-page="179-the-roman-road-the-eager-servant-proclaims-gods-gospel.html" data-date="21 June 2026" data-yt="https://www.youtube.com/watch?v=mDA_U0ua5dg"><div class="sermon-ref"><span class="en">Romans 1:1–15</span><span class="zh" lang="zh-Hans">罗马书 1:1–15</span></div><div class="sermon-name"><span class="en">The Roman Road: The Eager Servant Proclaims God's Gospel <span class="note">(nursing home)</span></span><span class="zh" lang="zh-Hans">罗马之路：热切的仆人宣扬神的福音 <span class="note">（安老院）</span></span></div></div>
+            <div class="sermon-item" data-page="180-pauls-longing-for-the-faithful-roman-church.html" data-date="20 November 2025"><div class="sermon-ref"><span class="en">Romans 1:8–15</span><span class="zh" lang="zh-Hans">罗马书 1:8–15</span></div><div class="sermon-name"><span class="en">Paul's Longing for the Faithful Roman Church</span><span class="zh" lang="zh-Hans">保罗渴望见到忠心的罗马教会</span></div></div>
+            <div class="sermon-item" data-page="181-the-gospel-the-power-of-god-and-the-righteousness-of-god.html" data-date="28 June 2026" data-yt="https://www.youtube.com/watch?v=96PkQjqBfo8"><div class="sermon-ref"><span class="en">Romans 1:16–17</span><span class="zh" lang="zh-Hans">罗马书 1:16–17</span></div><div class="sermon-name"><span class="en">The Gospel: The Power of God and the Righteousness of God <span class="note">(nursing home)</span></span><span class="zh" lang="zh-Hans">福音：神的大能与神的义 <span class="note">（安老院）</span></span></div></div>
+            <div class="sermon-item" data-page="182-the-righteous-god-who-reveals-and-justifies.html" data-date="5 July 2026" data-yt="https://www.youtube.com/watch?v=1tK_ZvVvs2c"><div class="sermon-ref"><span class="en">Romans 1:18–32</span><span class="zh" lang="zh-Hans">罗马书 1:18–32</span></div><div class="sermon-name"><span class="en">The Righteous God Who Reveals and Justifies <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">启示并称人为义的公义之神 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="183-inexcusable-in-gods-righteous-judgement.html" data-date="12 July 2026" data-yt="https://www.youtube.com/watch?v=sxMnANASqrc"><div class="sermon-ref"><span class="en">Romans 2:1–16</span><span class="zh" lang="zh-Hans">罗马书 2:1–16</span></div><div class="sermon-name"><span class="en">Inexcusable in God's Righteous Judgement <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">在神公义的审判下无可推诿 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="184-the-hypocrite-and-the-heart.html" data-date="19 July 2026" data-yt="https://www.youtube.com/watch?v=MDFD8IJrG0M"><div class="sermon-ref"><span class="en">Romans 2:17–3:8</span><span class="zh" lang="zh-Hans">罗马书 2:17–3:8</span></div><div class="sermon-name"><span class="en">The Hypocrite and the Heart <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">假冒为善的人与人心 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="185-the-sinner-in-the-mirror.html" data-date="26 July 2026" data-yt="https://www.youtube.com/watch?v=A_574W3BRbg"><div class="sermon-ref"><span class="en">Romans 3:9–20</span><span class="zh" lang="zh-Hans">罗马书 3:9–20</span></div><div class="sermon-name"><span class="en">The Sinner in the Mirror <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">镜中的罪人 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="187-how-can-god-forgive-and-still-be-good.html" data-date="2 August 2026" data-yt="https://www.youtube.com/watch?v=8WpXbCfxHCc"><div class="sermon-ref"><span class="en">Romans 3:21–31</span><span class="zh" lang="zh-Hans">罗马书 3:21–31</span></div><div class="sermon-name"><span class="en">How Can God Forgive and Still Be Good? <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">神怎能赦罪又仍是良善的？ <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="189-hope-against-hope.html" data-date="9 August 2026" data-yt="https://www.youtube.com/watch?v=9vPz7bo3Et0"><div class="sermon-ref"><span class="en">Romans 4:1–25</span><span class="zh" lang="zh-Hans">罗马书 4:1–25</span></div><div class="sermon-name"><span class="en">Hope Against Hope <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">在无可指望的时候仍有指望 <span class="note">（2026）</span></span></div></div>
             </div>
           </div>
           <div class="book-folder">
             <div class="book-head" onclick="toggleBook(this)">
               <span class="book-arrow">▸</span>
-              <span class="book-name">1 Corinthians</span>
-              <span class="book-count">1 sermon</span>
+              <span class="book-name"><span class="en">1 Corinthians</span><span class="zh" lang="zh-Hans">哥林多前书</span></span>
+              <span class="book-count"><span class="en">1 sermon</span><span class="zh" lang="zh-Hans">1 篇</span></span>
             </div>
             <div class="book-body">
-            <div class="sermon-item" data-page="187-the-foolish-wisdom-of-the-cross-of-christ.html" data-date="16 August 2026" data-yt="https://www.youtube.com/watch?v=Go_dbkmQn_U"><div class="sermon-ref">1 Corinthians 1:16–25</div><div class="sermon-name">The Foolish Wisdom of the Cross of Christ <span class="note">(2026)</span></div></div>
+            <div class="sermon-item" data-page="192-the-foolish-wisdom-of-the-cross-of-christ.html" data-date="16 August 2026" data-yt="https://www.youtube.com/watch?v=Go_dbkmQn_U"><div class="sermon-ref"><span class="en">1 Corinthians 1:16–25</span><span class="zh" lang="zh-Hans">哥林多前书 1:16–25</span></div><div class="sermon-name"><span class="en">The Foolish Wisdom of the Cross of Christ <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">十字架看似愚拙的智慧 <span class="note">（2026）</span></span></div></div>
             </div>
           </div>
           <div class="book-folder">
             <div class="book-head" onclick="toggleBook(this)">
               <span class="book-arrow">▸</span>
-              <span class="book-name">Galatians</span>
-              <span class="book-count">1 sermon</span>
+              <span class="book-name"><span class="en">Galatians</span><span class="zh" lang="zh-Hans">加拉太书</span></span>
+              <span class="book-count"><span class="en">1 sermon</span><span class="zh" lang="zh-Hans">1 篇</span></span>
             </div>
             <div class="book-body">
-            <div class="sermon-item" data-page="213-race-gender-class-think-like-a-son-not-a-slave.html" data-date="13 September 2026" data-yt="https://www.youtube.com/watch?v=incUtlTHs5U"><div class="sermon-ref">Galatians 3:27–4:7</div><div class="sermon-name">Race, Gender, Class: Think Like a Son, Not a Slave <span class="note">(2026)</span></div></div>
+            <div class="sermon-item" data-page="218-race-gender-class-think-like-a-son-not-a-slave.html" data-date="13 September 2026" data-yt="https://www.youtube.com/watch?v=incUtlTHs5U"><div class="sermon-ref"><span class="en">Galatians 3:27–4:7</span><span class="zh" lang="zh-Hans">加拉太书 3:27–4:7</span></div><div class="sermon-name"><span class="en">Race, Gender, Class: Think Like a Son, Not a Slave <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">种族、性别、阶层：要像儿子，不要像奴仆那样思想 <span class="note">（2026）</span></span></div></div>
             </div>
           </div>
           <div class="book-folder">
             <div class="book-head" onclick="toggleBook(this)">
               <span class="book-arrow">▸</span>
-              <span class="book-name">Ephesians</span>
-              <span class="book-count">1 sermon</span>
+              <span class="book-name"><span class="en">Ephesians</span><span class="zh" lang="zh-Hans">以弗所书</span></span>
+              <span class="book-count"><span class="en">2 sermons</span><span class="zh" lang="zh-Hans">2 篇</span></span>
             </div>
             <div class="book-body">
-            <div class="sermon-item" data-page="219-pauls-call-to-god-for-the-ephesian-church.html" data-date="23 November 2025" data-yt="https://www.youtube.com/watch?v=ykrPfeUVxLo"><div class="sermon-ref">Ephesians 1:15–19</div><div class="sermon-name">Paul's Call to God for the Ephesian Church</div></div>
+            <div class="sermon-item" data-page="224-pauls-call-to-god-for-the-ephesian-church.html" data-date="23 November 2025" data-yt="https://www.youtube.com/watch?v=ykrPfeUVxLo"><div class="sermon-ref"><span class="en">Ephesians 1:15–19</span><span class="zh" lang="zh-Hans">以弗所书 1:15–19</span></div><div class="sermon-name"><span class="en">Paul's Call to God for the Ephesian Church</span><span class="zh" lang="zh-Hans">保罗为以弗所教会向神呼求</span></div></div>
+            <div class="sermon-item" data-page="225-the-spiritual-armour-for-the-new-era.html" data-date="11 January 2026"><div class="sermon-ref"><span class="en">Ephesians 6:10–20</span><span class="zh" lang="zh-Hans">以弗所书 6:10–20</span></div><div class="sermon-name"><span class="en">The Spiritual Armour for the New Era <span class="note">(guest preacher, 2026)</span></span><span class="zh" lang="zh-Hans">新时代的属灵军装 <span class="note">（客座讲道，2026）</span></span></div></div>
             </div>
           </div>
           <div class="book-folder">
             <div class="book-head" onclick="toggleBook(this)">
               <span class="book-arrow">▸</span>
-              <span class="book-name">1 Peter</span>
-              <span class="book-count">4 sermons</span>
+              <span class="book-name"><span class="en">2 Thessalonians</span><span class="zh" lang="zh-Hans">帖撒罗尼迦后书</span></span>
+              <span class="book-count"><span class="en">1 sermon</span><span class="zh" lang="zh-Hans">1 篇</span></span>
             </div>
             <div class="book-body">
-            <div class="sermon-item" data-page="250-the-living-hope-of-chosen-exiles.html" data-date="2 February 2025" data-yt="https://www.youtube.com/watch?v=DF3zk7ARJBQ"><div class="sermon-ref">1 Peter 1:1–12</div><div class="sermon-name">The Living Hope of Chosen Exiles</div></div>
-            <div class="sermon-item" data-page="251-hope-holy-fear-and-hollow-inheritance.html" data-date="9 February 2025" data-yt="https://www.youtube.com/watch?v=6jCCb5oMTLk"><div class="sermon-ref">1 Peter 1:13–21</div><div class="sermon-name">Hope, Holy Fear and Hollow Inheritance</div></div>
-            <div class="sermon-item" data-page="252-how-pure-is-your-soul.html" data-date="16 February 2025" data-yt="https://www.youtube.com/watch?v=fGKne2_sWck"><div class="sermon-ref">1 Peter 1:22–25</div><div class="sermon-name">How Pure Is Your Soul</div></div>
-            <div class="sermon-item" data-page="253-a-house-of-hope-part-1-a-house-of-living-stones.html" data-date="30 November 2025" data-yt="https://www.youtube.com/watch?v=bofDWXVPwrI"><div class="sermon-ref">1 Peter 2:1–10</div><div class="sermon-name">A House of Hope — Living Stones</div></div>
+            <div class="sermon-item" data-page="267-look-up-and-live-part-1-the-eternal-horror-of-hell.html" data-date="19 October 2025"><div class="sermon-ref"><span class="en">2 Thessalonians 1:3–12</span><span class="zh" lang="zh-Hans">帖撒罗尼迦后书 1:3–12</span></div><div class="sermon-name"><span class="en">Look Up and Live, Part 1: The Eternal Horror of Hell <span class="note">(2025)</span></span><span class="zh" lang="zh-Hans">仰望得生（一）：地狱永恒的恐怖 <span class="note">（2025）</span></span></div></div>
             </div>
           </div>
           <div class="book-folder">
             <div class="book-head" onclick="toggleBook(this)">
               <span class="book-arrow">▸</span>
-              <span class="book-name">1 John</span>
-              <span class="book-count">1 sermon</span>
+              <span class="book-name"><span class="en">1 Peter</span><span class="zh" lang="zh-Hans">彼得前书</span></span>
+              <span class="book-count"><span class="en">5 sermons</span><span class="zh" lang="zh-Hans">5 篇</span></span>
             </div>
             <div class="book-body">
-            <div class="sermon-item" data-page="254-the-gift-that-keeps-giving.html" data-date="22 December 2024" data-yt="https://www.youtube.com/watch?v=Ai6Y9nifYgs"><div class="sermon-ref">1 John 4:7–11</div><div class="sermon-name">The Gift That Keeps Giving <span class="note">(Advent 2024)</span></div></div>
+            <div class="sermon-item" data-page="256-the-living-hope-of-chosen-exiles.html" data-date="2 February 2025" data-yt="https://www.youtube.com/watch?v=DF3zk7ARJBQ"><div class="sermon-ref"><span class="en">1 Peter 1:1–12</span><span class="zh" lang="zh-Hans">彼得前书 1:1–12</span></div><div class="sermon-name"><span class="en">The Living Hope of Chosen Exiles</span><span class="zh" lang="zh-Hans">蒙拣选寄居者的活泼盼望</span></div></div>
+            <div class="sermon-item" data-page="257-hope-holy-fear-and-hollow-inheritance.html" data-date="9 February 2025" data-yt="https://www.youtube.com/watch?v=6jCCb5oMTLk"><div class="sermon-ref"><span class="en">1 Peter 1:13–21</span><span class="zh" lang="zh-Hans">彼得前书 1:13–21</span></div><div class="sermon-name"><span class="en">Hope, Holy Fear and Hollow Inheritance</span><span class="zh" lang="zh-Hans">盼望、圣洁的敬畏与虚妄的遗传</span></div></div>
+            <div class="sermon-item" data-page="258-how-pure-is-your-soul.html" data-date="16 February 2025" data-yt="https://www.youtube.com/watch?v=fGKne2_sWck"><div class="sermon-ref"><span class="en">1 Peter 1:22–25</span><span class="zh" lang="zh-Hans">彼得前书 1:22–25</span></div><div class="sermon-name"><span class="en">How Pure Is Your Soul</span><span class="zh" lang="zh-Hans">你的心灵有多洁净</span></div></div>
+            <div class="sermon-item" data-page="259-a-house-of-hope-part-1-a-house-of-living-stones.html" data-date="30 November 2025" data-yt="https://www.youtube.com/watch?v=bofDWXVPwrI"><div class="sermon-ref"><span class="en">1 Peter 2:1–10</span><span class="zh" lang="zh-Hans">彼得前书 2:1–10</span></div><div class="sermon-name"><span class="en">A House of Hope — Living Stones</span><span class="zh" lang="zh-Hans">盼望之家（一）：活石建成的家</span></div></div>
+            <div class="sermon-item" data-page="260-submitting-to-earthly-masters.html" data-date="14 December 2025"><div class="sermon-ref"><span class="en">1 Peter 2:18–25</span><span class="zh" lang="zh-Hans">彼得前书 2:18–25</span></div><div class="sermon-name"><span class="en">Submitting to Earthly Masters <span class="note">(Bishop Michael Stead, 2025)</span></span><span class="zh" lang="zh-Hans">顺服世上的主人 <span class="note">（史德主教，2025）</span></span></div></div>
             </div>
           </div>
           <div class="book-folder">
             <div class="book-head" onclick="toggleBook(this)">
               <span class="book-arrow">▸</span>
-              <span class="book-name">Revelation</span>
-              <span class="book-count">3 sermons</span>
+              <span class="book-name"><span class="en">1 John</span><span class="zh" lang="zh-Hans">约翰一书</span></span>
+              <span class="book-count"><span class="en">1 sermon</span><span class="zh" lang="zh-Hans">1 篇</span></span>
             </div>
             <div class="book-body">
-            <div class="sermon-item" data-page="255-from-tribulation-to-the-throne-the-eternal-celebration-in-he.html" data-date="30 August 2026" data-yt="https://www.youtube.com/watch?v=RH-5c_kH6H0"><div class="sermon-ref">Revelation 7:9–17</div><div class="sermon-name">From Tribulation to the Throne: The Eternal Celebration in Heaven <span class="note">(2026)</span></div></div>
-            <div class="sermon-item" data-page="256-more-than-fleeting-bliss.html" data-date="15 December 2024" data-yt="https://www.youtube.com/watch?v=xDlO1rntDG4"><div class="sermon-ref">Revelation 19:1–10</div><div class="sermon-name">More Than Fleeting Bliss <span class="note">(Advent 2024)</span></div></div>
-            <div class="sermon-item" data-page="259-look-up-and-live-part-2-the-eternal-home-of-gods-conquering-.html" data-date="26 October 2025" data-yt="https://www.youtube.com/watch?v=a6on_HSS6_g"><div class="sermon-ref">Revelation 21:1–8</div><div class="sermon-name">The Eternal Home of God's Conquering Sons</div></div>
+            <div class="sermon-item" data-page="261-the-gift-that-keeps-giving.html" data-date="22 December 2024" data-yt="https://www.youtube.com/watch?v=Ai6Y9nifYgs"><div class="sermon-ref"><span class="en">1 John 4:7–11</span><span class="zh" lang="zh-Hans">约翰一书 4:7–11</span></div><div class="sermon-name"><span class="en">The Gift That Keeps Giving <span class="note">(Advent 2024)</span></span><span class="zh" lang="zh-Hans">不断给予的礼物 <span class="note">（2024年将临期）</span></span></div></div>
+            </div>
+          </div>
+          <div class="book-folder">
+            <div class="book-head" onclick="toggleBook(this)">
+              <span class="book-arrow">▸</span>
+              <span class="book-name"><span class="en">Revelation</span><span class="zh" lang="zh-Hans">启示录</span></span>
+              <span class="book-count"><span class="en">2 sermons</span><span class="zh" lang="zh-Hans">2 篇</span></span>
+            </div>
+            <div class="book-body">
+            <div class="sermon-item" data-page="262-from-tribulation-to-the-throne-the-eternal-celebration-in-he.html" data-date="30 August 2026" data-yt="https://www.youtube.com/watch?v=RH-5c_kH6H0"><div class="sermon-ref"><span class="en">Revelation 7:9–17</span><span class="zh" lang="zh-Hans">启示录 7:9–17</span></div><div class="sermon-name"><span class="en">From Tribulation to the Throne: The Eternal Celebration in Heaven <span class="note">(2026)</span></span><span class="zh" lang="zh-Hans">从大患难到宝座前：天上永恒的庆典 <span class="note">（2026）</span></span></div></div>
+            <div class="sermon-item" data-page="266-look-up-and-live-part-2-the-eternal-home-of-gods-conquering-.html" data-date="26 October 2025" data-yt="https://www.youtube.com/watch?v=a6on_HSS6_g"><div class="sermon-ref"><span class="en">Revelation 21:1–8</span><span class="zh" lang="zh-Hans">启示录 21:1–8</span></div><div class="sermon-name"><span class="en">The Eternal Home of God's Conquering Sons</span><span class="zh" lang="zh-Hans">举目得生（二）：神得胜众子的永恒家园</span></div></div>
             </div>
           </div>
         </div>
@@ -574,208 +597,548 @@ Dying Jacob blesses Joseph's sons — crossing his hands to put the younger Ephr
 Big Idea: Trust in God's redemption in Christ — promises kept, promises to come — produces heartfelt forgiveness and fearless hope.
 After Jacob's death, the brothers fear Joseph's revenge. 'You intended to harm me, but God intended it for good, the saving of many lives' — redemption foreshadowed produces heartfelt forgiveness for the fearful. Joseph dies in fearless hope: 'God will surely come to your aid' — carry my bones home.
 
-[18] Ruth 4:9-17 — "How a Bitter Mother-in-Law Became Sweet Again"
+[18] Genesis 20:1-18 — "The Righteousness of God Meets the Righteousness of Men" (guest preacher, 2025)
+Big Idea: God makes even the sinner, righteous
+Fresh from pleading for Sodom, Abraham the prophet fears men and lies about Sarah, threatening an innocent nation, while Abimelech, a king of men, fears God. Yet God intervenes to keep his promise. Since only God makes sinners righteous, we pray with certainty through our greater Mediator, Jesus Christ.
+
+[19] Genesis 26:1-35 — "Covenant for a New Generation" (guest preacher, 2025)
+Big Idea: God will keep His covenant promises in spite of human failings.
+Like campus ministry that 'hits reset' every semester, Isaac's story feels like history repeating — famine, fear and a lie about his wife, just like Abraham. Yet God keeps the covenant he made with himself, blessing Isaac so plainly that even Abimelech sees it. Isaac moves from knowing about God to knowing him, and Jesus now invites us by faith into his new covenant, to seek first his kingdom.
+
+[20] Ruth 4:9-17 — "How a Bitter Mother-in-Law Became Sweet Again"
 Big Idea: God turns bitter Naomi into a joyful grandmother through the kinsman-redeemer Boaz, foreshadowing Christ our Redeemer.
 Naomi returned from Moab bitter — "call me Mara." Through Boaz's redemption of Ruth, a son Obed is born. The women say to Naomi: "Blessed be the LORD, who has not left you without a kinsman-redeemer." Obed becomes the grandfather of David, in the line of Christ. The bitter become sweet through God's faithful provision of a Redeemer.
 
-[19] Psalm 91:1-16 — "The 911 Psalm"
+[21] Psalm 91:1-16 — "The 911 Psalm"
 Big Idea: Follow Jesus into a life of trouble, for those who trust and love God in the faithful Christ find refuge from God's punishment against the wicked.
 Three parts: (1) Finding refuge in a devastated world; (2) Finding support in an unseen spiritual battle; (3) Finding satisfaction in a trouble-filled life. The LORD is refuge and fortress. The plagues and pestilences in the psalm are God's instruments of punishment against the wicked — but Jesus, the only truly faithful One, was wounded so that we might be healed. The angels protect those who walk in God's ways. The devil quoted this psalm to tempt Jesus to jump from the temple — Jesus refused. God's protection is not licence for foolish sin. Treasure each opportunity to obey.
 
-[20] Psalm 95:1-11 — "A Psalm for Every Morning"
+[22] Psalm 95:1-11 — "A Psalm for Every Morning"
 A psalm of praise and warning. Come, let us sing to the LORD; let us shout joyfully to the Rock of our salvation. He is the great God, the great King above all gods. Yet "Today, if you hear his voice, do not harden your hearts as at Meribah." Hebrews 3-4 applies this to the Christian — a daily call to worship and warning not to fall away through unbelief.
 
 ═══ NEW TESTAMENT ═══
 
-[21] Matthew 2:1-15 — "Abandon Your Throne to Worship the King" (Christmas Day 2025)
+[23] Matthew 2:1-15 — "Abandon Your Throne to Worship the King" (Christmas Day 2025)
 Big Idea: Since King Jesus has come, abandon your throne and seek and worship him with all your heart.
 The Magi represent those who genuinely seek Christ — giving up comfort, time, and treasure. Herod represents those who want to control Christ. True Christmas worship means abandoning our own thrones to bow before King Jesus.
 
-[22] Matthew 2:16-23 — "The Mad Fear of Losing" (27 Dec 2025)
+[24] Matthew 2:16-23 — "The Mad Fear of Losing" (27 Dec 2025)
 Big Idea: Though man in his madness brings us grief, God in his mercy gives us hope in Jesus the Nazarene.
 Why do small, relatively unknown churches continue? Because God in his mercy preserves his people even when mad kings rage. Jesus the Nazarene — humble, insignificant by worldly standards — is whom God has appointed to save. Small churches are not failures; they proclaim God's mercy.
 
-[23] Matthew 6:9-14 — "True Sons Reflect the Father Who Forgives" (Father's Day)
+[25] Matthew 6:9-14 — "True Sons Reflect the Father Who Forgives" (Father's Day)
 Big Idea: Those forgiven in God's Son forgive like the heavenly Father, but the unforgiving remains unforgiven.
 The Lord's Prayer: "Our Father in heaven." Through Jesus' death and resurrection, we are brought into the family of God. As children of the Father we reflect his character — especially in forgiveness. "Forgive us our debts as we have forgiven our debtors." The parable of the unforgiving servant in Matthew 18: forgiven 10,000 talents, he refused to forgive 100 denarii. You cannot ask God to forgive you and remain unforgiving. The best Father's Day gift: to be forgiven by God in Jesus Christ.
 
-[24] Matthew 16:13-20 — "The Keys of the Unstoppable Church"
+[26] Matthew 16:13-20 — "The Keys of the Unstoppable Church"
 Big Idea: Christ's Church is blessed by God's revelation, unstoppable even by Hades' gates, and entrusted with the keys to the kingdom of heaven.
 Peter confesses: "You are the Messiah, the Son of the living God." Jesus calls him blessed — God the Father revealed this. Jesus builds his church on this truth (not on Peter personally — 1 Cor 3:11: the foundation is Jesus). The gates of Hades — keeping prisoners in death — cannot prevail. Jesus smashes those gates open and takes his Church to the very doors of heaven. He gives the keys (the gospel) to his Church. Bind and loose: those who hear and receive the gospel are forgiven; those who reject it remain bound.
 
-[25] Matthew 22:1-14 — "Come to the Wedding of the King's Son" (2026)
+[27] Matthew 22:1-14 — "Come to the Wedding of the King's Son" (2026)
 Big Idea: Don’t insult the Heavenly Father’s invitation with excuses or defiance — come when he summons, clothed in what he provides.
 Opening with a wedding he once officiated at St John’s Cathedral Parramatta, interrupted by an uninvited stranger rushing the front of the church, David shows how the King summons us in three movements: everything is ready for the Son’s wedding; the invitees snub the summons with insulting excuses, are sentenced, and the King sends out a fresh invitation; and the King comes in to inspect his guests, so that the one without a wedding garment is cast out. We dare not dismiss God’s summons or turn up on our own terms, but must come to Jesus, clothed in what the Father has provided — a word for fathers, mothers, sons and daughters alike.
 
-[26] Luke 2:25-38 — "Joy to the World" (Christmas 2024)
+[28] Luke 2:25-38 — "Joy to the World" (Christmas 2024)
 Big Idea: Joy, comfort and redemption belong to those whose hearts have been pierced and renewed by Jesus.
 Simeon and Anna waited eagerly for God's gift — the consolation of Israel and the redemption of Jerusalem. God's gift pierces hearts: Jesus is the stone the builders rejected (Psalm 118:22) who causes falling and rising. Through this Gift, God brings joy to the world.
 
-[27] Luke 4:1-15 — "Beware the Friendly Advice of the Devil" (2026)
+[29] Luke 4:1-15 — "Beware the Friendly Advice of the Devil" (2026)
 Big Idea: Reject the friendly devil’s temptation to be your own man, and rely on Jesus, who triumphed as the Son of God by trusting his Father’s word.
 Beginning with the rise and fall of the once-promising Elizabeth Holmes, David shows that the devil’s advice sounds friendly — and that he tempts the Son in the wilderness to be his own man. Jesus the Son will not be his own provider but lives by his Father’s word (vv.1–4), will not be his own king but worships his Father alone (vv.5–8), and will not orchestrate his own salvation but trusts his Father without testing him (vv.9–15). We who are adopted children of God are to resist the same temptations, trusting the Son and living for God.
 
-[28] Luke 4:16-44 — "Doctor Jesus, Heal Yourself" (2026)
+[30] Luke 4:16-44 — "Doctor Jesus, Heal Yourself" (2026)
 Big Idea: God sent Jesus to tell the gospel, and he would not waver before contempt or confusion. Now that you have heard it, respond with consecrated service.
 Starting from Australia’s Tall Poppy Syndrome, David shows how Jesus’ own hometown of Nazareth turned on him, dismissing the Son of God as merely Joseph’s son. Jesus would not waver before contempt, from people or demons (vv.16–35), nor linger with the crowds at Capernaum who were confused about him (vv.36–44). Having heard the gospel, we are to respond as Simon’s mother-in-law did, with consecrated service — not contempt, not confusion, but consecration.
 
-[29] Luke 5:1-26 — "From Paradox to Doxology" (2026)
+[31] Luke 5:1-26 — "From Paradox to Doxology" (2026)
 Big Idea: Glorify God for the incredible Jesus, who recruits the unworthy, cleanses the unclean, honours the faithful friends and forgives the immovable sinner.
 Starting from what people expect an Anglican church to look like, David asks why churches are so often full of failures, outcasts and the powerless. Jesus recruits the unworthy Simon Peter to catch people (vv.1–11), willingly touches and cleanses the leper, teaching us to pray clear, faithful prayers rather than safe, vague ones (vv.12–16), and honours the roof-breaking faith of the paralysed man's friends as he forgives and heals him, showing that he has God's own authority to forgive sins (vv.17–26). The paradox of grace leads to doxology: glorify God for Jesus, and keep bringing friends to him.
 
-[30] Luke 5:27-39 — "A New Way to Repent" (2026)
+[32] Luke 5:27-39 — "A New Way to Repent" (2026)
 Big Idea: Fellow sick sinners, Jesus calls us to a new repentance centred on him, to leave everything, follow him, feast with him and fast in his absence.
 Is saying sorry to God the end of repentance, or only the beginning? In Luke 5:27-39 Jesus calls Levi, a despised tax collector, and Levi leaves everything to follow him and throws a banquet so his friends can meet him. Jesus is the Doctor who came not for the healthy but for the sick, and he calls sinners like us to repentance. While the Bridegroom is with us, we feast with joy over his forgiveness. While we wait for his return, we rightly yearn, pray and fast. And his new way of repentance cannot be patched onto an old life, just as new wine bursts old wineskins. True repentance is not transactional but personal. It is not a Jesus patch on our lives, but the Person of Jesus taking hold of all of our life.
 
-[31] Luke 6:1-19 — "The Lord of Rest, Prayer and Mercy" (2026)
+[33] Luke 6:1-19 — "The Lord of Rest, Prayer and Mercy" (2026)
 Big Idea: Jesus is the Lord of rest who gives rest by grace, the Lord of prayer who seeks the Father before every decision, and the Lord of mercy who comes down to heal the unworthy.
 Do rules give us rest, or only more anxiety? In Luke 6:1-19 Jesus answers the Pharisees by declaring that the Son of Man is Lord of the Sabbath. He puts grace over rules and heals a man's shriveled hand with a single word, showing that true rest is not doing no work but letting God do the work. Facing men who plot against him, Jesus spends the whole night in prayer before choosing the twelve apostles, and he chooses unlikely people: fishermen, a tax collector and a Zealot. Then he comes down to a level place, and power flows out from him to heal all who come. Jesus is the Lord of rest, of prayer and of mercy. To whatever has withered in us he says, "Stretch out your hand," not because we can, but because God can.
 
-[32] Luke 6:20-49 — "An Upside-Down World, a Solid Foundation" (2026)
+[34] Luke 6:20-49 — "An Upside-Down World, a Solid Foundation" (2026)
 Big Idea: The kingdom of God turns the world upside down: it belongs not to the self-sufficient but to those who build their lives on Christ, and obedience flows from grace received.
 Who is truly blessed? In Luke 6:20-49 Jesus turns the world's list upside down: blessed are the poor, the hungry and those who weep, and woe to those who find their comfort in wealth, fullness and praise. The kingdom of God belongs not to the self-sufficient but to those who know they have nothing and can only depend on God. Because we are already children of the Most High in Christ, we can love our enemies, refuse to judge, forgive and give generously, just as God has been generous to us. Jesus ends with two houses that look the same until the flood comes. Only the house built on the rock stands. Our foundation is not our performance but Christ's, and obedience flows out of the grace we have received.
 
-[33] Luke 7:1-30 — "When God Doesn't Meet Our Expectations" (2026)
+[35] Luke 7:1-30 — "When God Doesn't Meet Our Expectations" (2026)
 Big Idea: The gospel is not God following our script; it is God carrying out a script we never would have imagined.
 When God does not do what we expect, will we still trust him? In Luke 7:1-30 a Roman centurion knows he is not worthy, yet trusts that Jesus only needs to say the word. Great faith is not a strong feeling or a good record, but faith resting on the right person. At Nain, Jesus is moved with compassion, touches the bier and gives a grieving widow her only son back, though she asked for nothing. In prison, John the Baptist wonders whether Jesus is really the one, because the Messiah is not following his script. Jesus points him to the signs Isaiah promised: mercy first and judgement later, the cross before the crown. The gospel is not God following our script. It is God carrying out a script we never would have imagined, through the death and resurrection of his Son.
 
-[34] Luke 7:31-50 — "The Proof of God's Wisdom and Our Forgiveness" (2026)
+[36] Luke 7:31-50 — "The Proof of God's Wisdom and Our Forgiveness" (2026)
 Big Idea: Don’t be infants who demand that God dance to your tune, but be children whose love for Jesus, the debt-canceller, proves God’s wisdom right.
 Who is right when people disagree about Jesus? In Luke 7:31-50 Jesus compares his generation to children in the marketplace who demand that everyone dance to their tune. They complained about John for fasting and about Jesus for feasting, and so they were really complaining about God. Then at Simon the Pharisee's dinner, a woman known as a sinner weeps over Jesus' feet, wipes them with her hair and anoints them with costly perfume. Jesus tells a parable of two debtors: the one forgiven more loves more. Simon could not see his own debt, so he loved little. The woman knew her many sins were forgiven, so she loved much. Jesus is the debt-canceller who paid our debt on the cross. When we love and serve him because we have been forgiven, we prove that God's wisdom is right.
 
-[35] Luke 8:1-21 — "Hearing the Word of God" (Bishop Michael Stead, Confirmation 2026)
+[37] Luke 8:1-21 — "Hearing the Word of God" (Bishop Michael Stead, Confirmation 2026)
 Big Idea: Take care how you listen: hear the word of God with an honest and good heart, hold on to it, and by enduring bear fruit as Jesus' own family.
 Bishop Michael Stead preached this sermon at our confirmation service. Why does the same word of God produce faith and fruit in one person and nothing at all in another? In the parable of the Sower the seed is the word of God, and it falls on four kinds of soil: the hard path, the shallow rock, the thorns of worry, riches and pleasure, and the good ground. Good soil hears the word with an honest and good heart, holds on to it, and bears fruit by enduring. So Jesus warns us to take care how we listen, and he welcomes into his own family all who hear the word of God and do it. The women who followed him from Galilee stood at his cross and found his tomb empty. That is what good soil looks like, and Jesus, the risen King, calls each of us to be hearers who endure.
 
-[36] John 8:12-20 — "Shine Bright Like a Follower of Jesus" (2026)
+[38] John 8:12-20 — "Shine Bright Like a Follower of Jesus" (2026)
 Big Idea: Follow Jesus, the Light of the World, and shine as his lower lights, with his light of life.
 Starting from the Mid-Autumn Festival, where people gaze at the moon above and carry lanterns below, David presents Jesus as the Light of the World in a dark world, and his followers as lower lights. We follow Jesus, the Light, whose testimony is affirmed by both the Father and the Son (vv.12–18); we have his light of life (vv.12, 19–20); and we shine as his lower lights in good works and in pointing friends to him (Matt 5:14–16).
 
-[37] John 17:9-19 — "Joy: Jesus' Prayer for His Own in an Unholy World" (2024)
+[39] John 17:9-19 — "Joy: Jesus' Prayer for His Own in an Unholy World" (2024)
 Big Idea: The Holy Son prays that by his Word, the Holy Father will protect his disciples, make them holy and send them into an unholy world.
 In his high-priestly prayer, Jesus prays for his own — not that they be taken out of the world, but that the Holy Father protect them from the evil one. 'Sanctify them by the truth; your word is truth.' As the Father sent the Son, so the Son sends his holy ones into an unholy world.
 
-[38] John 18:1-14 — "Trust Christ in Crises"
+[40] John 18:1-14 — "Trust Christ in Crises"
 Big Idea: When crises come, trust the Christ who keeps his Father's gifts.
 The night before Jesus dies. Judas the snitch brings a Jesus-seeking squad — 200-600 soldiers and temple officials with lanterns and weapons. Peter foolishly seeks control by swinging his sword and cutting off Malchus' ear. But Christ Jesus keeps his Father's gifts — none of his disciples is lost, just as he prayed. Even in crisis, Jesus is sovereign and protective of his own.
 
-[39] John 19:1-42 (focus 17-30) — "Proclaim the King's Gospel"
+[41] John 19:1-42 (focus 17-30) — "Proclaim the King's Gospel"
 Pilate hands Jesus over to be crucified. The sign on the cross — JESUS OF NAZARETH, KING OF THE JEWS — written in Aramaic, Latin, and Greek for all to see. Jesus on the cross is the Humble King (clothes divided, fulfilling Psalm 22:18), the Kind King (entrusting his mother to the beloved disciple), and the Obedient King ("I thirst," fulfilling Psalm 69:21). He drank the cup of God's wrath against our sin. "It is finished." Proclaim this King's gospel.
 
-[40] John 20:11-23 — "The Risen Christ Challenges Our Tears and Our Fears"
+[42] John 20:11-23 — "The Risen Christ Challenges Our Tears and Our Fears"
 Mary weeps at the empty tomb until the Risen Jesus calls her by name: "Mary." The disciples cower behind locked doors in fear until Jesus appears: "Peace be with you." He shows them his hands and side. He breathes on them: "Receive the Holy Spirit." The Risen Christ confronts our tears with his presence and our fears with his peace — and commissions us: "As the Father has sent me, I am sending you."
 
-[41] John 21:1-25 — "Breakfast with the Risen Christ"
+[43] John 21:1-25 — "Breakfast with the Risen Christ"
 Big Idea: Jesus restores his disciples through services of love, calls them to feed his sheep, and walks with each of us on our own path.
 After resurrection, Peter goes back fishing — "I'm going fishing" — back to Square One. They catch nothing all night. Jesus appears on the shore, fills their nets, prepares breakfast on a charcoal fire (the same kind of fire Peter denied Jesus over). Three times: "Do you love me? Feed my sheep." Peter, who denied three times, is restored three times. Jesus tells Peter how he will die. When Peter asks about John, Jesus says: "What is that to you? You follow me." Each disciple has their own path of following Christ.
 
-[42] Acts 9:1-25 — "Fall Before Jesus and Be Raised to Proclaim His Glorious Name"
+[44] John 19:1-30 — "It Is Finished" (Peter Chan, 2025)
+Big Idea: Good Friday is a day of suffering for Jesus, yet a good Friday for us, because on the cross he finished the work of our salvation.
+Why is the same day called the Day of Suffering in Chinese and Good Friday in English? Jesus is flogged, mocked and crucified though declared innocent, a true day of suffering. Yet his cry 'It is finished' makes it good, for our sins are fully atoned for. What day is today for you? Trust him and live out his forgiveness.
+
+[45] John 20:1-10 — "What Jesus Left Behind in the Grave" (2025)
+Big Idea: See through the eyes of the beloved disciple and put your trust in the risen Lord Jesus.
+Take away the resurrection and you take away the Christian faith, so is there any evidence? The first eyewitnesses were reluctant, yet the beloved disciple saw the grave clothes left behind and believed. One day all eyes will see the risen Lord, so see through the eyes of the beloved disciple now and trust him.
+
+[46] John 1:14 — "An Irreplaceable Hope" (guest preacher, 2025)
+Big Idea: The Word became flesh: Jesus came among us, bore our punishment and left us a never-ending hope.
+In an age when AI replaces thinking jobs, the hardest thing to replace is the human body. The eternal Word became flesh in Jesus, fully God and fully man, who took the blow of judgement for failing students like us. Now his church is his body, his open arms and feet, inviting others to hear and see the gospel.
+
+[47] Acts 9:1-25 — "Fall Before Jesus and Be Raised to Proclaim His Glorious Name"
 Big Idea: Fall before the glorious Lord Jesus, and may he raise you up to both call upon and to proclaim his glorious name.
 Saul, breathing threats and murder, is on the way to Damascus when Jesus' glory blinds him. "Saul, Saul, why are you persecuting me?" — Jesus identifies with his persecuted people. "Who are you, Lord?" Saul realises he has been persecuting God himself. Ananias, the obedient servant — "Here I am, Lord" — is sent to heal him. Saul immediately preaches Jesus in the synagogues. We too, when we see Christ's glory, must bow, pray, make ourselves available, and proclaim his name even through suffering.
 
-[43] Acts 11:1-18 — "Stop Saying 'No' to God"
+[48] Acts 11:1-18 — "Stop Saying 'No' to God"
 Big Idea: Stop saying 'No' to God as he sends us to bring his saving word to our fallen and filthy world.
 Peter's vision: "Do not call what God has made clean, unclean." Three times. The Spirit sends Peter to Cornelius the Gentile. The Holy Spirit falls on Gentiles as on Jewish believers at Pentecost. Jerusalem glorifies God: "Then to the Gentiles also God has granted repentance that leads to life."
 
-[44] Acts 11:19-30 — "The Last Mission — Behold the Grace of God"
+[49] Acts 11:19-30 — "The Last Mission — Behold the Grace of God"
 After Stephen's martyrdom, scattered believers preach the gospel — some to Jews only, but in Antioch some boldly preach to Greeks too. A great number believe. The Jerusalem church sends Barnabas — a good man, full of the Holy Spirit and of faith — who, when he arrives, sees "the grace of God" and is glad. He encourages them to remain devoted to the Lord. The disciples are first called Christians at Antioch. Behold what the grace of God does.
 
-[45] Acts 14:1-7 — "How to Respond to Unbelieving Toxicity"
+[50] Acts 14:1-7 — "How to Respond to Unbelieving Toxicity"
 Big Idea: Toxicity towards the Lord's messengers of grace festers division, forms hostile alliances and can make the messengers flee.
 In Iconium, Paul and Barnabas speak boldly. Unbelieving Jews "poison the souls" of Gentiles. A plot to stone them forms. They flee to Lystra and Derbe — but continue preaching. Response to toxicity: continue preaching, flee when necessary, don't retaliate.
 
-[46] Acts 14:8-20 — "The Purpose of Joy in Life"
+[51] Acts 14:8-20 — "The Purpose of Joy in Life"
 Big Idea: Respond to God's joy-sparking gifts by turning away from worthless things to trusting in the Living God.
 Paul heals a man lame from birth in Lystra. The crowd calls Barnabas Zeus and Paul Hermes. They tear their clothes: "Turn from these worthless things to the living God." Joy-sparking gifts point to the Giver. Then Jews from Antioch stone Paul and drag him out — but he gets up and goes back into the city.
 
-[47] Acts 14:21-28 — "By God's Grace, Take the Long Way Home"
+[52] Acts 14:21-28 — "By God's Grace, Take the Long Way Home"
 After being stoned, Paul and Barnabas don't take the easy route. They retrace their steps through Lystra, Iconium, and Pisidian Antioch — the very places they were persecuted — strengthening the disciples, encouraging them to continue in the faith, saying "We must go through many tribulations to enter the kingdom of God." They appoint elders in every church. By God's grace, ministry takes the long way home — through hardship and faithful follow-up.
 
-[48] Acts 15:1-29 — "The Jerusalem Council"
+[53] Acts 15:1-29 — "The Jerusalem Council"
 Some teach: "Unless you are circumcised and follow the law of Moses, you cannot be saved." Paul and Barnabas confront them. The Jerusalem Council convenes. Peter testifies that God made no distinction between Jew and Gentile, purifying both by faith. James proposes the resolution: don't burden Gentile believers, but ask them to abstain from food sacrificed to idols, blood, strangled meat, and sexual immorality. A pattern for how the Church resolves doctrinal disputes — through prayerful deliberation grounded in Scripture.
 
-[49] Acts 15:30-41 — "Don't Run from the Fires of Conflicts"
+[54] Acts 15:30-41 — "Don't Run from the Fires of Conflicts"
 Big Idea: Don't avoid conflicts with Christians, but seek God's will to resolve, strengthen, and sometimes part ways, trusting in God's grace for the outcome.
 The Jerusalem letter is delivered to Antioch; the Gentile Christians rejoice. Then Paul and Barnabas — two godly apostles — have a sharp disagreement over John Mark. They part ways. The Church commends both teams to God's grace. Two missionary teams instead of one. Later Paul calls for Mark in 2 Timothy 4:11. Both Paul and Barnabas were right in different ways. Conflicts in churches are inevitable — handle them prayerfully, biblically, and trust God's grace.
 
-[50] Romans 1:1-15 — "The Roman Road: The Eager Servant Proclaims God's Gospel" (nursing home, 21 June 2026)
+[55] Acts 16:1-15 — "Hearts for the Gospel (Part 2)" (Arya Darmaputra, 2025)
+Big Idea: Hearts captured by the gospel make sacrifices to share it, as Timothy, Paul and Lydia did.
+A guest preacher who works in Christian financial guidance draws on his banking days to show how gospel work is relational. Timothy willingly gives up his own comfort for the sake of the gospel, Paul follows the Spirit's leading to Macedonia, and the Lord opens Lydia's heart. Who brought the gospel to you, and how will you serve Christ and bring it to others?
+
+[56] Romans 1:1-15 — "The Roman Road: The Eager Servant Proclaims God's Gospel" (nursing home, 21 June 2026)
 Big Idea: King Jesus sends his servants, who pray for and long to see fellow saints, to announce God's gospel so the nations may obey him by faith.
 Three points: (1) Paul, a servant of the gospel of God; (2) Jesus, the King of the gospel of God; (3) Beloved saints, fruits of the gospel of God.
 Paul introduces himself not by achievements but as a servant — literally a slave — of Christ Jesus, called and set apart for the gospel of God. The former persecutor was transformed on the Damascus road: Jesus calls even his enemies and makes them faithful servants. The gospel is God's own message, promised beforehand through his prophets in the Holy Scriptures — not a human invention. It concerns God's Son: a descendant of David according to the flesh, appointed the powerful Son of God by his resurrection from the dead. While the Roman Emperor claimed to be 'son of god', the resurrection is God's own public announcement that Jesus is the true King who has conquered sin and death. Through him Paul received grace and apostleship to call the nations to the obedience of faith. The Roman Christians are loved by God and called to be saints — and every believer who has taught the gospel to children, prayed it over grandchildren, and shared it with neighbours remains a servant of the gospel of God; that calling never ends.
 
-[51] Romans 1:8-15 — "Paul's Longing for the Faithful Roman Church" (Thanksgiving series Part 1)
+[57] Romans 1:8-15 — "Paul's Longing for the Faithful Roman Church" (Thanksgiving series Part 1)
 Big Idea: Always thank God for the Church's faith in Christ and be eager to exchange spiritually strengthening gifts for the Church's fruitfulness.
 Paul thanks God for the Roman Church even though he hasn't met them. He prays for them constantly and longs to see them — to share spiritual gifts and be mutually encouraged. Don't pray thankless prayers. Before mentioning concerns, thank God for at least three things about the Church.
 
-[52] Romans 1:16-17 — "The Gospel: The Power of God and the Righteousness of God" (nursing home, 28 June 2026)
+[58] Romans 1:16-17 — "The Gospel: The Power of God and the Righteousness of God" (nursing home, 28 June 2026)
 Big Idea: Don't be embarrassed by the gospel — it is God's power for salvation, and it shows God's righteousness from faith to faith.
 Three points: (1) Unashamed: the gospel is God's power to save; (2) Revealed: the gospel unveils God's righteousness; (3) Received: righteous by faith, from faith to faith.
 Rome had grand temples, celebrated philosophers, and the full might of the empire; Christianity was a movement centred on a crucified Jewish carpenter. Yet Paul declares: "I am not ashamed of the gospel, because it is the power of God that brings salvation to everyone who believes — first to the Jew, then to the Gentile." The gospel is not merely an inspiring story or good moral advice; it is God's own power at work. In it the righteousness of God is revealed — a righteousness by faith from first to last: "The righteous will live by faith" (Habakkuk 2:4). Even as physical strength diminishes with the years, God's power to save never weakens. Those who have held fast to Christ through decades of polite dismissal and family pushback can be assured: the gospel holds up — hold it out unashamed.
 
-[53] Romans 1:18-32 — "The Righteous God Who Reveals and Justifies" (2026)
+[59] Romans 1:18-32 — "The Righteous God Who Reveals and Justifies" (2026)
 Big Idea: God's wrath is a righteous and necessary response toward those who sin against Him — and only against this dark backdrop can we see how breathtaking God's grace in the gospel really is.
 The wrath of God is revealed against all godlessness: humanity knew God through creation but neither glorified nor thanked him, exchanging his glory for idols. Three times 'God gave them over' to the desires of their hearts. This sobering foundation makes the righteousness God freely gives in the gospel shine all the brighter.
 
-[54] Romans 2:1-16 — "Inexcusable in God's Righteous Judgement" (2026)
+[60] Romans 2:1-16 — "Inexcusable in God's Righteous Judgement" (2026)
 Big Idea: The moral person who judges others is just as inexcusable before God, for God judges according to truth, works and light — so run to Jesus rather than to your own goodness.
 Paul turns from Gentile depravity to the respectable moralist who says, "Those words don't apply to me." Three principles: God judges according to truth (vv.1–5), according to works (vv.6–11), and according to light (vv.12–16). God's kindness is meant to lead us to repentance, not to presumption — so drop your morality, your pretence and your excuses, and run to the Son of God who is ready to meet you.
 
-[55] Romans 2:17-3:8 — "The Hypocrite and the Heart" (2026)
+[61] Romans 2:17-3:8 — "The Hypocrite and the Heart" (2026)
 Big Idea: Don't be hypocritical teachers whose falsehood breeds blasphemy; be people with Spirit-circumcised hearts, living out God's word for his praise and glory.
 Three points: (1) Privilege without practice dishonours God's name (2:17-24) — 'God's name is blasphemed among the Gentiles because of you'; (2) God praises the changed heart, not the outward mark (2:25-29) — true circumcision is of the heart, by the Spirit, and such a person's praise comes from God, not from people; (3) Our falseness cannot cancel God's faithfulness (3:1-8) — let God be true and every human being a liar.
 
-[56] Romans 3:9-20 — "The Sinner in the Mirror" (2026)
+[62] Romans 3:9-20 — "The Sinner in the Mirror" (2026)
 Big Idea: The law of God exposes our true, utterly sinful selves — all alike under sin's power, and not even one of us righteous — so that every mouth is stopped before the judgement of God.
 Three points: (1) No one righteous, not even one (vv.9-12) — Jews and Gentiles alike are all under sin; (2) The law exposes our sinful personhood — throat, tongue, feet and eyes (vv.13-18), a catena of psalms describing sin in every part of us; (3) Every mouth is silent before the God who speaks (vv.19-20) — through the law comes knowledge of sin, so no one will be declared righteous by works of the law.
 
-[57] Romans 3:21-31 — "How Can God Forgive and Still Be Good?" (2026)
+[63] Romans 3:21-31 — "How Can God Forgive and Still Be Good?" (2026)
 Big Idea: Since all have sinned, all are justified by faith in Jesus Christ, whom God presented as an atoning sacrifice to show his righteousness.
 Three movements: the righteousness of God comes through faith in Christ, is demonstrated through the atonement of Christ, and is received with empty hands. Illustrated by David scratching a parked car in Newtown — forgiveness is not God letting us off the hook, but God himself paying at the cross, so that he is both just and the justifier of the one who has faith in Jesus. Boasting is excluded; the law is upheld, not overthrown.
 
-[58] Romans 4:1-25 — "Hope Against Hope" (2026)
+[64] Romans 4:1-25 — "Hope Against Hope" (2026)
 Big Idea: Be fully and joyfully convinced, hoping against hope, in the God who credits righteousness to those who trust in him who raised Jesus our Lord from the dead.
 Three points: convinced of a righteousness credited, not earned (vv.1–8); walking with father Abraham in steps of conviction (vv.9–17a); convinced by the risen Jesus, hope against hope, and give glory to God (vv.17b–25). Illustrated by the rolling credits at the end of a film that nobody watches — what matters is not the one credited but the God who does the crediting, who justifies the ungodly and raised Jesus for our justification.
 
-[59] 1 Corinthians 1:16-25 — "The Foolish Wisdom of the Cross of Christ" (2026)
+[65] 1 Corinthians 1:16-25 — "The Foolish Wisdom of the Cross of Christ" (2026)
 Big Idea: Don’t be a wise-sounding fool but a foolish-sounding sage, for God is pleased to save all who believe his message of Christ crucified.
 Three points: man’s wise-sounding problem with the cross of Christ (vv.18-21); God’s foolish-sounding answer in the cross of Christ (vv.22-23); be foolish-sounding sages who preach and praise Christ crucified (vv.24-25). The word of the cross is foolishness to the perishing but the power of God to those being saved — Jews demand signs and Greeks seek wisdom, yet God is pleased to save through what the world calls weak and foolish, so we must not soften the scandal of the cross to make the church look clever. Illustrated by Tiago Rech, the lone supporter photographed in an empty stand who eight years later led that same club to its first title, and closing with Elizabeth Foord, tiny but mighty in the Lord — God’s foolishness is wiser than human wisdom and his weakness stronger than human strength.
 
-[60] Galatians 3:27-4:7 — "Race, Gender, Class: Think Like a Son, Not a Slave" (2026)
+[66] Galatians 3:27-4:7 — "Race, Gender, Class: Think Like a Son, Not a Slave" (2026)
 Big Idea: You are baptised into Christ, clothed with him, one in him. So don’t identify yourself as a slave would, but as God does: his adopted son.
 Opening with the muddle of telling a stranger he was from “Korea”, then “Japan”, before finally “Hong Kong”, David asks how we identify ourselves — and shows that dividing ourselves by race, class or gender is the mark of those still enslaved to the elemental forces of the world (3:28; 4:1–3). God sent his Son to redeem those under the law and his Spirit to make us cry “Abba, Father” (4:4–6). Baptised into Christ and clothed with him, we are one in him, so we are to be identified as God identifies us: his adopted sons and heirs (3:27–29; 4:7).
 
-[61] Ephesians 1:15-19 — "Paul's Call to God for the Ephesian Church" (Thanksgiving series Part 3)
+[67] Ephesians 1:15-19 — "Paul's Call to God for the Ephesian Church" (Thanksgiving series Part 3)
 Big Idea: Call on God to give thanks for the Church's faith, to show our faith in all-embracing love, and to find our hope in his glorious calling.
 Paul thanks God for the Ephesians' faith and love. He prays the Father may give them the Spirit of wisdom and revelation — that the eyes of their hearts may be enlightened to know the hope of his calling, the riches of his glorious inheritance, and the immeasurable greatness of his power. Faith demonstrated in love is the mark of true Christian growth.
 
-[62] 1 Peter 1:1-12 — "The Living Hope of Chosen Exiles" (Vision series Part 1)
+[68] Ephesians 6:10-20 — "The Spiritual Armour for the New Era" (guest preacher, 2026)
+Big Idea: In the AI and digital age, wake up to the new spiritual battle, examine yourself and change by putting on God's armour and praying in the Spirit.
+Smartphones, the internet and AI quietly shape and control us, becoming new idols. From Paul's call to put on the full armour of God, this New Year sermon urges believers to wake up to the battle, honestly admit the problem and change. Its practical example is a believer who keeps his phone away and his Bible by the bed, learning to pray and meet God first.
+
+[69] 2 Thessalonians 1:3-12 — "Look Up and Live, Part 1: The Eternal Horror of Hell" (2025)
+Big Idea: God will justly judge the world, so persevere in the gospel mission for the glory of Jesus, our only rescue from the eternal horror of hell.
+Where is your soul going? Paul comforts a persecuted church with the certainty of God's final judgement and solemnly describes the eternal destruction awaiting those who do not know God or obey the gospel. Far from paralysing us, this reality drives faithful remnants to persevere in the gospel mission, praying that Jesus' name be glorified in us and we in him.
+
+[70] 1 Peter 1:1-12 — "The Living Hope of Chosen Exiles" (Vision series Part 1)
 Big Idea: We are chosen exiles, given a new birth in the risen Christ, kept by the power of God, and by the Holy Spirit receiving salvation through gospel preachers.
 Christians are both chosen (precious to God) and exiles (rejected by the world). Chosen according to the foreknowledge of God the Father, through the sanctifying work of the Spirit, sprinkled with the blood of Jesus. We have a living hope because Christ lives. Our inheritance is imperishable, undefiled, unfading. Joyful in trials because they refine faith. Even angels long to look into this gospel.
 
-[63] 1 Peter 1:13-21 — "Hope, Holy Fear and Hollow Inheritance"
+[71] 1 Peter 1:13-21 — "Hope, Holy Fear and Hollow Inheritance"
 Big Idea: Steer your thoughts on the hope of Christ, and live in holy fear of the Father, for Christ's redeemed you from a hollow inheritance.
 "Gird up the loins of your minds" — steer your thoughts on Christ as the only hope. As obedient children, be holy — not conformed to former ignorance. Live in reverent fear of the Father who judges impartially. You were ransomed from the futile ways inherited from your fathers — not with silver or gold but with the precious blood of Christ, the lamb without blemish.
 
-[64] 1 Peter 1:22-25 — "How Pure Is Your Soul"
+[72] 1 Peter 1:22-25 — "How Pure Is Your Soul"
 Having purified your souls by obedience to the truth for a sincere brotherly love, love one another earnestly from a pure heart, since you have been born again — not of perishable seed but of imperishable, through the living and abiding word of God. "All flesh is like grass... but the word of the Lord remains forever." This is the good news preached to you.
 
-[65] 1 Peter 2:1-10 — "A House of Hope, Part 1: A House of Living Stones" (Advent)
+[73] 1 Peter 2:1-10 — "A House of Hope, Part 1: A House of Living Stones" (Advent)
 Big Idea: If you've tasted the goodness of the Lord Jesus, then crave his pure word as you come to him, the living stone, and become living stones that praise his goodness.
 Put away malice, deceit, hypocrisy, envy, slander. Crave the pure spiritual milk of the Word. Come to Jesus, the living stone — rejected by men but chosen and precious to God. We become living stones, a spiritual house, a holy priesthood. "A chosen race, a royal priesthood, a holy nation, a people for his own possession, that you may proclaim the excellencies of him who called you out of darkness into his marvellous light."
 
-[66] 1 John 4:7-11 — "The Gift That Keeps Giving" (Advent 2024)
+[74] 1 Peter 2:18-25 — "Submitting to Earthly Masters" (Bishop Michael Stead, 2025)
+Big Idea: As citizens of heaven, Christians submit to earthly authorities, even unjust ones, following Christ who suffered for us.
+Being citizens of heaven does not mean withdrawing from this world. Peter tells Christian slaves to submit to harsh masters in reverent fear of God, a principle we apply to employers and teachers. We endure injustice patiently because Jesus, the righteous for the unrighteous, bore our sins on the tree, so we refuse revenge and live good lives that lead others to glorify God.
+
+[75] 1 John 4:7-11 — "The Gift That Keeps Giving" (Advent 2024)
 Big Idea: Beloved, give the gift of God's forgiving and life-giving love, as revealed in the Son's mission of atonement.
 God's beloved love because God is love — whoever does not love does not know God. Love is seen in the Son's mission: God sent his one and only Son as the atoning sacrifice for our sins, that we might live through him. Since God so loved us, we ought to love one another — the gift that keeps giving.
 
-[67] Revelation 7:9-17 — "From Tribulation to the Throne: The Eternal Celebration in Heaven" (2026)
+[76] Revelation 7:9-17 — "From Tribulation to the Throne: The Eternal Celebration in Heaven" (2026)
 Big Idea: Since tribulation is not the end but the road to the throne, stand with the countless multitude washed white in the blood of the Lamb, worship with all heaven, and wait for the God who will himself wipe away every tear.
 Old John, exiled on Patmos while the church suffered under Rome, is shown a countless multitude from every nation, tribe, people and language standing before the throne with the palm branches of victory — and their cry is that salvation belongs to God, not to their own endurance. All the angels fall facedown in a sevenfold praise, and an elder explains that these are the ones who have come out of the great tribulation and whose robes have been made white in the blood of the Lamb — a cleansing that is passive, once for all, and never repeated. With a refugee who lost home and family yet found both again in the church, and a father still weeping three years after his son's death, the sermon presses home that the Lamb shepherds us to springs of living water and that God himself will stoop down and wipe away every tear.
 
-[68] Revelation 19:1-10 — "More Than Fleeting Bliss" (Advent 2024)
-Big Idea: Since God will triumph over a prostituting and murderous world, heartily echo heaven's praises, prepare as a radiant bride and worship God according to Jesus' testimony.
-Heaven thunders 'Hallelujah!' over the fall of Babylon the great prostitute — God's judgements are true and just. The wedding of the Lamb has come, and his bride has made herself ready, dressed in fine linen: the righteous deeds of the saints. Blessed are those invited to the wedding supper of the Lamb; worship God, holding to the testimony of Jesus.
+[77] Revelation 21:1-8 — "Look Up and Live, Part 2: The Eternal Home of God's Conquering Sons"
+A new heaven and a new earth. The New Jerusalem comes down from God. "Behold, the dwelling place of God is with man." He will wipe every tear. No more death, mourning, crying, or pain. "Behold, I am making all things new." To the one who conquers: "I will be his God and he will be my son." But the cowardly, faithless, detestable, murderers, sexually immoral, sorcerers, idolaters, and liars — their portion is the lake of fire. The eternal home awaits God's conquering sons in Christ.
+`;
 
-[69] Revelation 21:1-8 — "Look Up and Live, Part 2: The Eternal Home of God's Conquering Sons"
+const SERMON_CONTEXT_ZH = `
+═══ 旧约 ═══
+
+[1] 创世记 18:16-33 — "为何为恶人代求？"
+中心思想：既然审判之主神已经启示了祂对恶人的判决，那些在基督里蒙拣选成为义人的，就要为他们恳切不住地代求。
+神向亚伯拉罕启示祂要审判所多玛和蛾摩拉的计划。亚伯拉罕这位神所拣选的朋友并没有幸灾乐祸，而是恳求：“无论善恶，你都要剿灭吗？”他一再向神讨价——五十、四十五、四十、三十、二十、十个义人。神答应为十个义人的缘故不毁灭那城。重点在于：神是忍耐的，恶人死亡并非祂所喜悦。基督徒要像亚伯拉罕一样，在祷告中为恶人代求，而不是议论他们，或为他们的败亡而庆祝。耶稣吩咐我们祈求、寻找、叩门——甚至为我们的仇敌。
+
+[2] 创世记 19:1-29 — "拯救一个懦弱的义人"
+中心思想：神因祂的怜悯，不顾我们的懦弱拯救了我们，因为义者耶稣为我们成就了赎罪，并为我们作中保。
+两位天使来到所多玛。罗得坐在城门口，接待了他们。所多玛的人围住房子，要求把访客交出来任他们侵犯。懦弱的罗得甚至献出自己的女儿。然而彼得后书称他为“义人罗得”——他的义心因所看见的事而伤痛。他贪恋所多玛的安逸，却厌恶它的淫乱。天使出于耶和华的怜恤，拉着他的手把他拖出城外。罗得的妻子回头一看，就变成了一根盐柱。罗得像我们许多人一样——在属世的安逸与信心之间挣扎。神的怜悯拯救那些在基督里被称为义的懦弱之人。
+
+[3] 创世记 21:1-21 — "神怎样使你喜笑"
+中心思想：神借着赐下祂的儿子，成就祂那不可能的应许，使祂的子民喜笑。
+以撒在亚伯拉罕和撒拉年老时出生。他的名字意思是“喜笑”。撒拉说：“神使我喜笑，凡听见的必与我一同喜笑。”先前撒拉因怀疑而笑；如今她因喜乐而笑，因为神成就了不可能的事。罗马书 4 章：亚伯拉罕的信心没有软弱——他满心相信神所应许的必能做成。今天神仍使祂的子民喜笑——当祂在基督里成就祂的应许时，那是信靠、感恩与惊叹的笑。
+
+[4] 创世记 21:22-34 — "渴慕的信心与栽树的盼望"
+中心思想：主耶稣与求告祂的人同在；他们的信心饥渴慕义，他们的盼望栽下见证。
+亚比米勒看见“凡你所行的事都有神的保佑”，就与亚伯拉罕立约。亚伯拉罕渴慕公义，为仆人被霸占的一口井责备亚比米勒。他们彼此立约。亚伯拉罕在别是巴栽了一棵垂丝柳树，又在那里求告耶和华永生神的名——为后来的人留下一个充满盼望的、活的见证。
+
+[5] 创世记 22:1-23 — "神必预备羊羔"
+中心思想：在耶和华面前什么都不要保留，因为祂不爱惜自己的儿子，为要赐给你复活的盼望。
+神试验亚伯拉罕——带着你的儿子，就是你独生的儿子，你所爱的以撒，把他献为燔祭。走了三天的路程，以撒（很可能是个少年）背着木柴，像一个背着自己十字架的死囚。他问：“燔祭的羊羔在哪里呢？”亚伯拉罕凭信心回答：“神必自己预备作燔祭的羊羔。”希伯来书 11 章：亚伯拉罕以为神还能叫人从死里复活。神拦住了刀，预备了一只公羊。摩利亚山后来成了圣殿的所在地。在不远之处的各各他，父神做了祂要求父亲亚伯拉罕做的事——祂赐下自己的独生子，作罪人的替代。我们是否对神还有所保留？
+
+[6] 创世记 24:1-27 — "最后的使命：为以撒娶妻"
+中心思想：神信实的护理引领祂的仆人完成使命，为祂所应许的儿子迎娶新妇。
+年迈的亚伯拉罕差遣他所信任的仆人去完成一项关键的使命：从本族中为以撒娶一个妻子。仆人在井旁具体地祷告求神引导，话还没有说完，神就应允了——利百加出现了，正如他所祷告的，打水给他和他的骆驼喝。仆人当场敬拜耶和华。这幅图画展现了神在使命中的护理，也展现了父神如何为祂的儿子寻找新妇。
+
+[7] 创世记 25:1-34 — "我们的欲望与神白白的拣选"
+中心思想：要渴慕神——祂赐福给祂在基督里白白拣选的人；并要定意治死肉体的私欲。
+亚伯拉罕的其他儿子得了财物，但惟有以撒承受圣约的应许——他们虽然近，却不是蒙拣选的。以撒为利百加祈求了二十年，她终于怀了双胎。神对利百加说：“将来大的要服事小的”——这就是拣选的教义，在两个孩子还没有行出善恶之前就定了。以扫饿着回来，为了一碗红汤轻看了他长子的名分。希伯来书 12 章说他是“淫乱”“贪恋世俗”的人。这是一个可悲的警告——许多人离基督很近，却不在基督里。要渴慕基督过于一切。
+
+[8] 创世记 27:1-46 — "不要试图“修补”神的祝福"
+中心思想：操纵神的祝福只会破碎我们和我们的家庭，但神却让祂的儿子破碎，为要赐福给我们。
+以撒违背神的话，打算祝福以扫。利百加设计谋；雅各欺骗他失明的父亲。真相揭露后，以扫发誓要杀雅各。这个家四分五裂。然而神甚至使用这罪——最终祂使自己的儿子破碎，好叫罪人得福。
+
+[9] 创世记 28:1-22 — "列祖的神与疑惑之子"
+中心思想：列祖的神甚至对疑惑之子也是信实的，并应许当他们跟随圣子时与他们同在。
+以撒悔改，甘心祝福雅各。雅各独自逃亡，梦见一个梯子直通到天。神向他显现：“我也与你同在。你无论往哪里去，我必保佑你。”雅各给那地方起名叫伯特利，并且许愿。神追寻疑惑的人——预表神如何在基督里追寻并拯救人。
+
+[10] 创世记 29:1-30 — "给不被爱者的唯一真爱"
+中心思想：不被爱的人哪，到基督这里来吧，因为惟有独一的真神能满足我们对唯一真爱的渴望。
+雅各为拉结服事了七年——“他就看这七年如同几天”。拉班在新婚之夜用利亚顶替。雅各又服事了七年。利亚不被雅各所爱，却被神所爱——神使她生育。人的爱会欺骗、会令人失望。惟有神在基督里的爱能真正使人满足。
+
+[11] 创世记 30-31 — "跟随神的异象"
+中心思想：面对我们的软弱与不足，要凭信心跟随神的异象。
+在拉班那里过了十四年后，雅各议定以有斑点的牲畜作工价。拉班欺骗他；神却照样赐福给他。神吩咐雅各回老家去。我们也要凭信心，不顾自己的软弱，跟随神为祂教会所定的异象。
+
+[12] 创世记 32:1-32 — "与人摔跤的神"
+中心思想：当我们对基督的信心把我们带进危机时，让我们更紧地抓住神——祂与祂所赐福的人摔跤。
+面对以扫和四百人，雅各非常惧怕。他独自在雅博渡口，有一个人与他摔跤直到黎明，并使他的大腿窝脱了节。雅各不肯放手：“你不给我祝福，我就不容你去。”他被改名为以色列——意思是“与神较力的人”。那摔跤的神就是赐福的神——指向耶稣，祂与死亡摔跤为要赐福给我们。
+
+[13] 创世记 43:1-34 — "怜悯之美：给破碎的家庭"（Mother's Day）
+中心思想：尽管我们有错置的爱与嫉妒的过往，那些信靠主耶稣、在祂里面成长的人仍有盼望，因为祂满有怜悯。
+饥荒迫使雅各差儿子们下埃及。犹大以自己的性命为便雅悯作保。约瑟看见便雅悯就哭了，又按长幼次序安排他们的座位（令他们惊奇不已），并给便雅悯多过别人五倍的份。约瑟的怜悯预表耶稣向罪人所施的怜悯。
+
+[14] 创世记 44:1-34 — "不受偏爱之子的爱"
+中心思想：在基督里，神揭露我们的罪，替代我们担当罪，并把自私自利的罪人改变成舍己的圣徒。
+约瑟把自己的银杯放在便雅悯的口袋里。犹大发表了他那篇伟大的讲话——愿意代替便雅悯作奴仆，免得父亲忧愁而死。曾经卖了约瑟的犹大，如今愿意替代那受偏爱的儿子。这种替代的爱指向耶稣。
+
+[15] 创世记 45:1-28 — "喜极而泣"（2026）
+中心思想：信靠神的人渴望、也终有一天会流下喜乐的眼泪——因为祂在耶稣里的救恩计划永不落空。
+三个要点：在约瑟表明身份中显明神的救恩计划；在约瑟的供养中显明神的信实；在雅各的家中预表神在基督里的和好。以费德勒在 2017 年澳网决赛后喜极而泣为例——一向沉稳的约瑟也情不自禁，放声大哭：“我是你们的兄弟约瑟，就是你们所卖到埃及的……神差我在你们以先来，为要保全生命。”
+
+[16] 创世记 48:1-22 — "信靠神，交叉你的双手"（2026）
+中心思想：要凭信心“交叉双手”祝福别人，正如神在十字架上为我们“交叉了双手”。
+临终的雅各祝福约瑟的两个儿子——他交叉双手，把幼子以法莲放在前头，凭信心看见约瑟看不见的事。神喜欢出乎人意料地赐福，祂在十字架上“交叉了双手”，在那里长子为我们舍了。要凭信心，交叉你的双手去祝福别人。
+
+[17] 创世记 50:1-26 — "无惧的信心带来饶恕"（2026）
+中心思想：信靠神在基督里的救赎——已成就的应许和将要成就的应许——会结出真心的饶恕和无惧的盼望。
+雅各死后，兄弟们害怕约瑟报复。“从前你们的意思是要害我，但神的意思原是好的，要保全许多人的性命”——所预表的救赎为惧怕的人带来真心的饶恕。约瑟在无惧的盼望中离世：“神必定看顾你们”——要把我的骸骨带回去。
+
+[18] 创世记 20:1-18 — "神的义遇见人的义"（客座讲道，2025）
+中心思想：神甚至使罪人成为义人。
+亚伯拉罕刚为所多玛代求，这位先知却因惧怕人而在撒拉的事上说谎，使一个无辜的国家陷入危险；而人间的君王亚比米勒反倒敬畏神。然而神亲自介入，信守祂的应许。既然唯有神能使罪人成为义人，我们就借着那位更大的中保耶稣基督，满有确信地祷告。
+
+[19] 创世记 26:1-35 — "给新世代的盟约"（客座讲道，2025）
+中心思想：尽管人有软弱失败，神必信守祂的盟约应许。
+正如校园事工每学期都要“重新开始”，以撒的故事也像历史重演——饥荒、惧怕，又在妻子的事上说谎，与亚伯拉罕如出一辙。然而神信守祂指着自己所立的约，赐福以撒，明显到连亚比米勒也看得出来。以撒从知道关于神的事，到真正认识神；如今耶稣邀请我们凭信心进入祂的新约，先求祂的国。
+
+[20] 路得记 4:9-17 — "苦涩的婆婆如何重得甘甜"
+中心思想：神借着至近亲属的救赎者波阿斯，使苦涩的拿俄米成为喜乐的祖母，预表基督我们的救赎主。
+拿俄米从摩押回来时满心苦涩——“要叫我玛拉”。借着波阿斯赎回路得，生了一个儿子俄备得。妇女们对拿俄米说：“耶和华是应当称颂的！因为今日没有撇下你，使你无至近的亲属。”俄备得成了大卫的祖父，在基督的家谱之中。苦涩的人借着神信实地预备一位救赎主，重得甘甜。
+
+[21] 诗篇 91:1-16 — "九一一诗篇"
+中心思想：要跟随耶稣进入充满患难的人生，因为在信实的基督里信靠、爱慕神的人，必在神对恶人的惩罚中找到避难所。
+三个部分：（1）在满目疮痍的世界中找到避难所；（2）在看不见的属灵争战中找到扶持；（3）在充满患难的人生中找到满足。耶和华是避难所，是山寨。诗中的瘟疫和毒病是神惩罚恶人的工具——但耶稣，那唯一真正信实的主，为我们受了鞭伤，使我们得医治。天使保护那些行在神道路上的人。魔鬼曾引用这篇诗篇试探耶稣从殿顶跳下去——耶稣拒绝了。神的保护不是让人愚昧犯罪的许可。要珍惜每一个顺服的机会。
+
+[22] 诗篇 95:1-11 — "每天早晨的诗篇"
+A psalm of praise and warning. Come, let us sing to the LORD; let us shout joyfully to the Rock of our salvation. He is the great God, the great King above all gods. Yet "Today, if you hear his voice, do not harden your hearts as at Meribah." Hebrews 3-4 applies this to the Christian — a daily call to worship and warning not to fall away through unbelief.
+
+═══ 新约 ═══
+
+[23] 马太福音 2:1-15 — "放下你的宝座，敬拜君王"（Christmas Day 2025）
+中心思想：既然君王耶稣已经降临，就要放下你的宝座，全心寻求并敬拜祂。
+博士代表那些真心寻求基督的人——舍弃安逸、时间和财宝。希律代表那些想要控制基督的人。真正的圣诞敬拜，就是放下我们自己的宝座，俯伏在君王耶稣面前。
+
+[24] 马太福音 2:16-23 — "害怕失去的疯狂"（27 Dec 2025）
+中心思想：虽然人的疯狂给我们带来忧伤，神却因祂的怜悯，在拿撒勒人耶稣里赐给我们盼望。
+为什么那些规模小、默默无闻的教会能够延续下去？因为即使疯狂的君王肆虐，神仍因祂的怜悯保守祂的子民。拿撒勒人耶稣——谦卑、按世人的标准微不足道——正是神所设立来拯救人的那一位。小教会不是失败；它们宣扬神的怜悯。
+
+[25] 马太福音 6:9-14 — "真儿子活出赦免人的天父"（Father's Day）
+中心思想：在神的儿子里蒙赦免的人，会像天父一样饶恕人；但不饶恕人的，仍得不着赦免。
+主祷文：“我们在天上的父。”借着耶稣的死与复活，我们被带进神的家。作为天父的儿女，我们活出祂的品格——特别是在饶恕上。“免我们的债，如同我们免了人的债。”马太福音 18 章那不饶恕人的恶仆的比喻：他被免了一千万银子的债，却不肯免同伴欠他的十两银子。你不能一面求神赦免你，一面仍不饶恕人。最好的父亲节礼物：在耶稣基督里蒙神赦免。
+
+[26] 马太福音 16:13-20 — "势不可挡的教会与天国的钥匙"
+中心思想：基督的教会因神的启示而蒙福，连阴间的门也不能胜过她，并且她领受了天国的钥匙。
+彼得认信说：“你是基督，是永生神的儿子。”耶稣称他是有福的——这是天父启示他的。耶稣要把祂的教会建造在这真理上（不是建造在彼得个人身上——哥林多前书 3:11：根基就是耶稣）。阴间的门——把囚徒困在死亡之中——不能胜过教会。耶稣砸开那些门，带领祂的教会直到天国的门前。祂把钥匙（就是福音）交给祂的教会。捆绑与释放：凡听见并接受福音的，罪得赦免；凡拒绝福音的，仍被捆绑。
+
+[27] 马太福音 22:1-14 — "来赴王子的婚筵"（2026）
+中心思想：不要用推托或违抗来羞辱天父的邀请——祂召唤的时候就要来，穿上祂所预备的衣裳。
+翁牧师以他曾在帕拉马打圣约翰座堂主持的一场婚礼开场：婚礼进行中，一个不请自来的陌生人冲到教堂前面。翁牧师分三段说明王如何召唤我们：王子的婚筵一切都已齐备；被请的人用侮慢的借口轻慢召唤，被定了罪，于是王再发出新的邀请；王进来观看宾客，那没有穿礼服的人就被丢在外面。我们断不可轻看神的召唤，也不可按自己的条件前来，而必须到耶稣面前，穿上天父所预备的——这话是对父亲、母亲、儿子和女儿一同说的。
+
+[28] 路加福音 2:25-38 — "普世欢腾"（2024年圣诞节）
+中心思想：喜乐、安慰和救赎属于那些心被耶稣刺透并得更新的人。
+西面和亚拿热切等候神的礼物——以色列的安慰和耶路撒冷的救赎。神的礼物刺透人心：耶稣是匠人所弃的石头（诗篇 118:22），叫人跌倒，也叫人兴起。借着这份礼物，神把喜乐带给世界。
+
+[29] 路加福音 4:1-15 — "当心魔鬼的“友善建议”"（2026）
+中心思想：要拒绝那“友善”的魔鬼引诱你自作主张，倚靠耶稣——祂作为神的儿子，因信靠天父的话而得胜。
+翁牧师以曾经前途无量的伊丽莎白·霍姆斯（Elizabeth Holmes）的兴衰开场，指出魔鬼的建议听起来很友善——它在旷野试探圣子自作主张。圣子耶稣不肯作自己的供应者，而是靠天父的话活着（1–4节）；不肯作自己的王，而是单单敬拜天父（5–8节）；不肯自己安排自己的救恩，而是信靠天父、不试探祂（9–15节）。我们这些被收纳为神儿女的人，也要抵挡同样的试探，信靠圣子，为神而活。
+
+[30] 路加福音 4:16-44 — "医生，医治你自己吧"（2026）
+中心思想：神差遣耶稣来传福音，祂在藐视或困惑面前都毫不动摇。你既已听见福音，就当以献身的服事来回应。
+翁牧师从澳洲的“高罂粟花综合症”谈起，指出耶稣的家乡拿撒勒如何反过来攻击祂，把神的儿子贬为不过是约瑟的儿子。无论是人还是鬼的藐视，耶稣都不动摇（16–35节）；祂也不在迦百农那些对祂困惑不解的群众中逗留（36–44节）。我们既听了福音，就当像西门的岳母那样，以献身的服事来回应——不是藐视，不是困惑，而是献身。
+
+[31] 路加福音 5:1-26 — "从悖论到颂赞"（2026）
+中心思想：要为不可思议的耶稣荣耀神：祂招募不配的人，洁净不洁的人，尊重忠心的朋友，并赦免那动弹不得的罪人。
+翁牧师从人们对圣公会教堂外观的期待谈起，问道：为什么教会里常常满是失败者、被遗弃的人和无权无势的人？耶稣招募不配的西门彼得去得人（1–11节）；祂甘心摸那长大麻风的人并洁净他，教导我们要作清楚、忠信的祷告，而不是稳妥、含糊的祷告（12–16节）；祂看重瘫子那些拆房顶的朋友们的信心，赦免并医治了瘫子，显明祂有神自己赦罪的权柄（17–26节）。恩典的悖论引向颂赞：要为耶稣荣耀神，并继续把朋友带到祂面前。
+
+[32] 路加福音 5:27-39 — "悔改的新方式"（2026）
+中心思想：同为病了的罪人哪，耶稣呼召我们进入以祂为中心的新的悔改：撇下一切跟从祂，与祂一同欢宴，并在祂离开时禁食。
+翁牧师从一位丈夫买花来道歉谈起，问道：向神说对不起，是悔改的终点，还是仅仅是开始？税吏利未撇下一切，跟从医生耶稣，祂来本不是召义人，乃是召罪人悔改（27–32节）；新郎和门徒同在的时候，门徒欢宴，新郎离开的时候，他们就要禁食（33–35节）；耶稣那悔改的新方式不能补缀在旧生命上，正如新酒不能装在旧皮袋里（36–39节）——讲道中以一袋在讲道期间发酵膨胀的酵母作为例证。悔改不是交易性的，而是位格性的：不是给自己打一个“耶稣补丁”，而是耶稣这个人。
+
+[33] 路加福音 6:1-19 — "安息、祷告与怜悯的主"（2026）
+中心思想：耶稣是安息的主，凭恩典赐人安息；是祷告的主，在每个决定之前寻求天父；是怜悯的主，降卑下来医治不配的人。
+翁牧师从一个法利赛人谈起：他爱神，却宁可让一个人继续残疾，也不愿违反安息日。翁牧师指出，耶稣是安息的主，把恩典放在规条之上，一句话就医好了枯干的手（1–11节）；是祷告的主，在拣选十二使徒之前整夜向天父祷告（12节）；是怜悯的主，拣选了意想不到的使徒——一个税吏和一个奋锐党人，然后下到一块平地，有能力从祂身上发出来医治众人（13–19节）。安息不是什么都不做，而是让基督在我们里面作工；讲道中以一位在家务中找到安息的忙碌母亲，以及人工智能时代随时待命的上班族为例证。
+
+[34] 路加福音 6:20-49 — "颠倒的世界，坚固的根基"（2026）
+中心思想：神的国颠覆了这个世界：它不属于自给自足的人，而属于把生命建造在基督之上的人；顺服是从所领受的恩典中流露出来的。
+翁牧师从世人心目中“有福之人”的名单谈起，指出平原宝训宣告了一个颠倒的国度。祝福与祸患问的是：我们在哪里寻找安慰（20–26节）；恩典的新伦理把身份放在行为之前，所以至高者的儿女要爱仇敌（27–36节）；满溢的量器呼召我们慷慨地饶恕与给予（37–38节）；聪明的建造者借着听并遵行耶稣的话，深深挖下去，把根基立在磐石上（39–49节）——讲道中以人工智能时代的裁员和网络上的“取消文化”为例证。顺服不是焦虑地自我拯救，而是在基督里所领受之恩典的满溢。
+
+[35] 路加福音 7:1-30 — "当神不符合我们的期待"（2026）
+中心思想：福音不是神照着我们的剧本走，而是神成就一个我们从未想象过的剧本。
+翁牧师从朋霍费尔1936年在纳粹统治下的柏林所讲的一篇道谈起，问道：当神不照我们的剧本行事时，我们是否仍会信靠基督？百夫长自觉不配的信心，是建立在耶稣话语的权柄上，而不是自己的功劳上（1–10节）；耶稣付代价的怜悯，使祂按着杠、叫寡妇的独生子复活（11–17节）；施洗约翰落空的期待，得到以赛亚书所预言之怜悯神迹的回应，以及对不因祂跌倒之人的祝福（18–23节）；天国里最小的比约翰还大，因为我们站在十字架的这一边（24–30节）。信心之所以大，不在于它的强弱，而在于它的对象；恩典在审判之先，十字架在冠冕之先。
+
+[36] 路加福音 7:31-50 — "神智慧的明证，我们蒙赦的凭据"（2026）
+中心思想：不要作那要求神随你的笛声跳舞的孩童，而要作爱耶稣这位免债者的儿女，以此证明神的智慧是对的。
+翁牧师从结构工程师潘乃强（Dennis Poon）谈起——他所设计的摩天大楼证明了他的才能；同样，一个女人奢华的爱证明了关于她、也关于神的一些事。那拒绝约翰和耶稣的世代，好像孩童坐在街市上，要求神随他们的调子跳舞（31–35节）；耶稣是那免债者，祂讲的两个欠债人的比喻，揭露了西门对自己巨债的盲目（36–43节）；那女人的眼泪、亲嘴和香膏，显明那多得赦免的，爱就多，好使智慧之子证明神是对的（44–50节）。我们在教会中谦卑的服事和奉献，是我们已蒙赦免的凭据，也证明神借着耶稣拯救罪人是有智慧的。
+
+[37] 路加福音 8:1-21 — "听神的道"（史德主教，2026年坚振礼）
+中心思想：你们应当小心怎样听：要以诚实善良的心听神的道，持守它，并作为耶稣自己的家人，借着忍耐结出果实。
+本篇由史德主教（Bishop Michael Stead）在坚振礼中讲道，并非翁牧师。主教从跟随并供给耶稣的妇女们开始（1–3节），指出同样的种子——神的道——落在四种土里，唯有诚实善良的心持守它，并借着忍耐结出果实（4–15节）；点灯是为了让人看见，所以要小心怎样听，因为凡有的，还要加给他（16–18节）；耶稣真正的家人，就是听了神的道而遵行的人（19–21节）。正是这些妇女站在十字架旁，也发现了空坟墓：她们是忍耐到底的听道者。
+
+[38] 约翰福音 8:12-20 — "作耶稣的跟随者，闪耀发光"（2026）
+中心思想：要跟随世界的光耶稣，带着祂生命的光，作祂在地上的小光闪耀发光。
+翁牧师从中秋节谈起——人们仰望天上的明月，手提地上的灯笼。他介绍耶稣是黑暗世界中的世界之光，而祂的跟随者是地上的小光。我们跟随耶稣这光，祂的见证有父与子一同证实（12–18节）；我们有祂生命的光（12，19–20节）；我们作祂地上的小光，借着好行为、并借着把朋友指引到祂那里去而发光（马太福音 5:14–16）。
+
+[39] 约翰福音 17:9-19 — "喜乐：耶稣为在不圣洁世界中属祂的人祷告"（2024）
+中心思想：圣洁的圣子祷告，求圣洁的父借着祂的道保守祂的门徒，使他们成圣，并差遣他们进入不圣洁的世界。
+在大祭司的祷告中，耶稣为属祂的人祈求：不是求父叫他们离开世界，而是求圣洁的父保守他们脱离那恶者。“求你用真理使他们成圣；你的道就是真理。”父怎样差圣子，圣子也照样差遣祂圣洁的子民进入不圣洁的世界。
+
+[40] 约翰福音 18:1-14 — "在危机中信靠基督"
+中心思想：危机临到时，要信靠那位保守父所赐之人的基督。
+这是耶稣受死的前一夜。告密的犹大领来一队搜捕耶稣的人：两百到六百名兵丁和圣殿差役，拿着灯笼、火把、兵器。彼得愚昧地想掌控局面，拔刀削掉了马勒古的耳朵。但基督耶稣保守父所赐给祂的人，正如祂所祷告的，祂的门徒没有一个失落。即使在危机中，耶稣仍掌权，保护属祂的人。
+
+[41] 约翰福音 19:1-42 (focus 17-30) — "宣扬君王的福音"
+Pilate hands Jesus over to be crucified. The sign on the cross — JESUS OF NAZARETH, KING OF THE JEWS — written in Aramaic, Latin, and Greek for all to see. Jesus on the cross is the Humble King (clothes divided, fulfilling Psalm 22:18), the Kind King (entrusting his mother to the beloved disciple), and the Obedient King ("I thirst," fulfilling Psalm 69:21). He drank the cup of God's wrath against our sin. "It is finished." Proclaim this King's gospel.
+
+[42] 约翰福音 20:11-23 — "复活的基督挑战我们的眼泪和恐惧"
+Mary weeps at the empty tomb until the Risen Jesus calls her by name: "Mary." The disciples cower behind locked doors in fear until Jesus appears: "Peace be with you." He shows them his hands and side. He breathes on them: "Receive the Holy Spirit." The Risen Christ confronts our tears with his presence and our fears with his peace — and commissions us: "As the Father has sent me, I am sending you."
+
+[43] 约翰福音 21:1-25 — "与复活的基督共进早餐"
+中心思想：耶稣借着爱的服事挽回祂的门徒，呼召他们喂养祂的羊，并在我们各自的道路上与我们同行。
+复活之后，彼得又回去打鱼：“我打鱼去”，一切回到原点。他们整夜没有打着什么。耶稣在岸上显现，使他们的网满了鱼，又在炭火上为他们预备早饭（彼得正是在同样的炭火旁三次不认主）。耶稣三次问：“你爱我吗？喂养我的羊。”三次不认主的彼得，也三次被挽回。耶稣告诉彼得他将要怎样死。彼得问起约翰时，耶稣说：“与你何干？你跟从我吧！”每个门徒都有自己跟从基督的道路。
+
+[44] 约翰福音 19:1-30 — "成了"（Peter Chan，2025）
+中心思想：受难节是耶稣受苦的日子，对我们却是美好的星期五，因为祂在十字架上成就了我们救恩的工作。
+为什么同一天在中文叫“受难节”，在英文却叫Good Friday（美好的星期五）？耶稣虽被宣告无罪，却被鞭打、戏弄、钉十字架，这确实是受难的日子。然而祂那声“成了”使这一天成为美好的，因为我们的罪已被完全赎尽。今天对你来说是什么日子？要信靠祂，活出祂的赦免。
+
+[45] 约翰福音 20:1-10 — "耶稣留在坟墓里的东西"（2025）
+中心思想：借着那蒙爱门徒的眼睛去看，并信靠复活的主耶稣。
+拿走复活，就拿走了基督教信仰；那么，有什么证据吗？最早的目击者起初并不情愿相信，然而那蒙爱的门徒看见留下的细麻布，就信了。有一天众目都要看见复活的主；所以现在就借着那蒙爱门徒的眼睛去看，并信靠祂。
+
+[46] 约翰福音 1:14 — "不可替代的盼望"（客座讲道，2025）
+中心思想：道成了肉身：耶稣来到我们中间，担当了我们的刑罚，给我们留下永不止息的盼望。
+在人工智能取代脑力工作的时代，最难被取代的是人的身体。永恒的道在耶稣里成了肉身，祂是完全的神，也是完全的人，为像我们这样不及格的学生承受了审判的重击。如今祂的教会就是祂的身体，是祂张开的双臂和祂的双脚，邀请别人听见、看见福音。
+
+[47] 使徒行传 9:1-25 — "俯伏在耶稣面前，被兴起传扬祂荣耀的名"
+中心思想：俯伏在荣耀的主耶稣面前，愿祂兴起你，既求告祂荣耀的名，也传扬祂荣耀的名。
+扫罗仍然向主的门徒口吐威吓凶杀的话，在往大马色的路上被耶稣的荣光照瞎了眼。“扫罗，扫罗，你为什么逼迫我？”耶稣与祂受逼迫的百姓认同。“主啊，你是谁？”扫罗这才明白，他一直在逼迫的正是神自己。亚拿尼亚这位顺服的仆人说：“主，我在这里”，他被差去医治扫罗。扫罗随即在各会堂里宣传耶稣。我们也是一样，当我们看见基督的荣耀，就必须俯伏、祷告、甘心被差遣，即使经历苦难，也要传扬祂的名。
+
+[48] 使徒行传 11:1-18 — "不要再对神说不"
+中心思想：当神差遣我们把祂救恩的道带给这堕落污秽的世界时，不要再对神说不。
+彼得看见异象：“神所洁净的，你不可当作俗物。”这样一连三次。圣灵差派彼得到外邦人哥尼流那里去。圣灵降在外邦人身上，正如五旬节时降在犹太信徒身上一样。耶路撒冷的信徒归荣耀给神：“这样看来，神也赐恩给外邦人，叫他们悔改得生命了。”
+
+[49] 使徒行传 11:19-30 — "最后的使命：看哪，神的恩典"
+After Stephen's martyrdom, scattered believers preach the gospel — some to Jews only, but in Antioch some boldly preach to Greeks too. A great number believe. The Jerusalem church sends Barnabas — a good man, full of the Holy Spirit and of faith — who, when he arrives, sees "the grace of God" and is glad. He encourages them to remain devoted to the Lord. The disciples are first called Christians at Antioch. Behold what the grace of God does.
+
+[50] 使徒行传 14:1-7 — "如何回应不信之人的恶毒"
+中心思想：对主恩典使者的恶毒会滋生分裂，形成敌对的联盟，也可能迫使使者逃离。
+在以哥念，保罗和巴拿巴放胆讲道。不顺从的犹太人“耸动外邦人，叫他们心里恼恨弟兄”。有人图谋要用石头打他们。他们逃往路司得和特庇，却继续传福音。回应恶毒的方式是：继续传道，必要时逃离，不要报复。
+
+[51] 使徒行传 14:8-20 — "人生中喜乐的目的"
+中心思想：要回应神那些激发喜乐的恩赐，离弃虚妄的事，归向并信靠永生的神。
+保罗在路司得医好一个生来瘸腿的人。众人称巴拿巴为丢斯，称保罗为希耳米。二人撕开衣裳，说：“叫你们离弃这些虚妄，归向永生的神。”激发喜乐的恩赐都指向那赐恩的主。后来从安提阿来的犹太人用石头打保罗，把他拖到城外；他却起来，又进了城。
+
+[52] 使徒行传 14:21-28 — "靠着神的恩典，绕远路回家"
+After being stoned, Paul and Barnabas don't take the easy route. They retrace their steps through Lystra, Iconium, and Pisidian Antioch — the very places they were persecuted — strengthening the disciples, encouraging them to continue in the faith, saying "We must go through many tribulations to enter the kingdom of God." They appoint elders in every church. By God's grace, ministry takes the long way home — through hardship and faithful follow-up.
+
+[53] 使徒行传 15:1-29 — "耶路撒冷会议"
+Some teach: "Unless you are circumcised and follow the law of Moses, you cannot be saved." Paul and Barnabas confront them. The Jerusalem Council convenes. Peter testifies that God made no distinction between Jew and Gentile, purifying both by faith. James proposes the resolution: don't burden Gentile believers, but ask them to abstain from food sacrificed to idols, blood, strangled meat, and sexual immorality. A pattern for how the Church resolves doctrinal disputes — through prayerful deliberation grounded in Scripture.
+
+[54] 使徒行传 15:30-41 — "不要逃避冲突的火"
+中心思想：不要回避与基督徒之间的冲突，而要寻求神的旨意，去化解、去坚固，有时也要分道扬镳，并信靠神的恩典来成就结果。
+耶路撒冷的书信送到安提阿，外邦基督徒都欢喜。随后，保罗和巴拿巴这两位敬虔的使徒为了约翰马可起了争论，彼此分开。教会把两队人都交托于主的恩中。一个宣教队变成了两个。后来保罗在提摩太后书 4:11 要马可到他那里去。保罗和巴拿巴在不同的方面都是对的。教会中的冲突是不可避免的，要在祷告中、按着圣经来处理，并信靠神的恩典。
+
+[55] 使徒行传 16:1-15 — "为福音而活的心（下）"（Arya Darmaputra，2025）
+中心思想：被福音俘获的心，会为传扬福音付上牺牲，正如提摩太、保罗和吕底亚那样。
+一位从事基督徒理财辅导的客座讲员，借着他在银行工作的经历，说明福音工作是建立在关系上的。提摩太为了福音的缘故，甘心放下自己的安逸；保罗跟随圣灵的引导前往马其顿；主开导吕底亚的心。是谁把福音带给了你？你又要怎样服事基督，把福音带给别人？
+
+[56] 罗马书 1:1-15 — "罗马之路：热切的仆人宣扬神的福音"（nursing home, 21 June 2026）
+中心思想：君王耶稣差遣祂的仆人去宣扬神的福音，他们为众圣徒祷告并渴望与他们相见，使万国因信而顺服祂。
+三个要点：(1) 保罗，神福音的仆人；(2) 耶稣，神福音的君王；(3) 蒙爱的圣徒，神福音的果子。
+保罗介绍自己时，不是讲自己的成就，而是称自己为基督耶稣的仆人（原文是奴仆），奉召为使徒，特派传神的福音。这位从前的逼迫者在大马色路上被改变：耶稣甚至呼召祂的仇敌，使他们成为忠心的仆人。福音是神自己的信息，是神从前借众先知在圣经上所应许的，不是人的发明。这福音论到神的儿子：按肉体说，是从大卫后裔生的；按圣善的灵说，因从死里复活，以大能显明是神的儿子。当时罗马皇帝自称为“神的儿子”，但复活乃是神亲自公开宣告：耶稣才是真正的君王，祂已经胜过了罪和死亡。保罗借着祂蒙了恩惠，受了使徒的职分，在万国之中叫人因信而顺服。罗马的基督徒是为神所爱、奉召作圣徒的；每一位曾把福音教导给孩子、为孙辈祷告传福音、与邻舍分享福音的信徒，仍然是神福音的仆人，这个呼召永不止息。
+
+[57] 罗马书 1:8-15 — "保罗渴望见到忠心的罗马教会"（Thanksgiving series Part 1）
+中心思想：要常为教会在基督里的信心感谢神，并热切地彼此分享坚固灵命的恩赐，使教会多结果子。
+保罗虽然还没有见过罗马教会，却为他们感谢神。他不住地为他们祷告，切切地想见他们，好把属灵的恩赐分给他们，彼此同得安慰。不要作不感恩的祷告。在提出忧虑之前，先为教会至少三件事感谢神。
+
+[58] 罗马书 1:16-17 — "福音：神的大能与神的义"（nursing home, 28 June 2026）
+中心思想：不要以福音为耻：福音是神救人的大能，并且本于信以致于信，显明神的义。
+三个要点：(1) 不以为耻：福音是神救人的大能；(2) 显明出来：福音揭示神的义；(3) 领受：因信称义，本于信以致于信。
+罗马有宏伟的神庙、著名的哲学家和帝国的全部权势；而基督教只是一个以被钉十字架的犹太木匠为中心的运动。然而保罗宣告：“我不以福音为耻；这福音本是神的大能，要救一切相信的，先是犹太人，后是希利尼人。”福音不只是一个激励人心的故事，也不只是良好的道德劝勉；它是神自己的大能在运行。神的义正在这福音上显明出来，这义是本于信以致于信：“义人必因信得生”（哈巴谷书 2:4）。即使身体的力气随年岁衰退，神救人的大能却永不减弱。那些几十年来忍受旁人客气的轻视、家人的反对，却仍持守基督的人，可以确信：福音靠得住，要毫不羞愧地把它传开。
+
+[59] 罗马书 1:18-32 — "启示并称人为义的公义之神"（2026）
+中心思想：神的忿怒是对一切得罪祂之人公义而必然的回应；唯有在这黑暗的背景下，我们才能看见神在福音中的恩典何等令人惊叹。
+神的忿怒从天上显明在一切不虔不义的人身上：人类借着受造之物认识神，却不当作神荣耀祂，也不感谢祂，反将祂的荣耀变为偶像。经文三次说“神任凭他们”随从心里的情欲。这令人警醒的根基，使神在福音中白白赐下的义显得更加光辉。
+
+[60] 罗马书 2:1-16 — "在神公义的审判下无可推诿"（2026）
+中心思想：论断别人的道德之人在神面前同样无可推诿，因为神按真理、按行为、按所领受的亮光审判；所以要投奔耶稣，而不是依靠自己的良善。
+保罗从外邦人的败坏转向那体面的道德主义者，他说：“这些话与我无关。”三个原则：神按真理审判（1–5 节），按行为审判（6–11 节），按所领受的亮光审判（12–16 节）。神的恩慈是领人悔改，不是叫人妄自尊大；所以要放下你的道德、你的伪装和你的借口，投奔那位已经预备好迎接你的神的儿子。
+
+[61] 罗马书 2:17-3:8 — "假冒为善的人与人心"（2026）
+中心思想：不要作假冒为善的教师，以致你们的虚假招来亵渎；要作内心受了圣灵割礼的人，活出神的道，使神得称赞和荣耀。
+三个要点：(1) 有特权而无实践，就羞辱神的名（2:17-24）：“神的名在外邦人中因你们受了亵渎”；(2) 神称赞的是被改变的心，不是外在的记号（2:25-29）：真割礼是心里的，在乎圣灵，这人的称赞是从神来的，不是从人来的；(3) 我们的虚假不能废掉神的信实（3:1-8）：神是真实的，人都是虚谎的。
+
+[62] 罗马书 3:9-20 — "镜中的罪人"（2026）
+中心思想：神的律法揭露我们真实而完全败坏的本相：众人都同样在罪的权势之下，没有义人，连一个也没有，好塞住各人的口，伏在神的审判之下。
+三个要点：(1) 没有义人，连一个也没有（9-12 节）：犹太人和外邦人都在罪恶之下；(2) 律法揭露我们整个人的罪性：喉咙、舌头、脚和眼睛（13-18 节），一连串引自诗篇的经文，描述罪渗透我们的每一部分；(3) 在说话的神面前，各人的口都被塞住（19-20 节）：律法本是叫人知罪，所以凡有血气的，没有一个因行律法能在神面前称义。
+
+[63] 罗马书 3:21-31 — "神怎能赦罪又仍是良善的？"（2026）
+中心思想：既然世人都犯了罪，众人都因信耶稣基督称义；神设立祂作挽回祭，为要显明神的义。
+三个层次：神的义借着信基督而来，借着基督的赎罪显明，并以空空的双手领受。讲员以大卫在纽镇刮花一辆停泊的汽车为例：赦免不是神放我们一马，而是神亲自在十字架上付上代价，使祂自己为义，也称信耶稣的人为义。夸口就没有了；律法不是被废掉，而是被坚固了。
+
+[64] 罗马书 4:1-25 — "在无可指望的时候仍有指望"（2026）
+中心思想：要满心欢喜、坚信不疑，在无可指望的时候仍存指望，信靠那位将义算给信靠祂的人、叫我们的主耶稣从死里复活的神。
+三个要点：坚信义是算给我们的，而非赚来的（1–8 节）；与信心之父亚伯拉罕同行，踏着坚信的脚踪（9–17a 节）；被复活的耶稣说服，在无可指望的时候仍有指望，并将荣耀归给神（17b–25 节）。讲员以电影结尾没人观看的滚动字幕为例：重要的不是名列其中的人，而是那位“算”的神：祂称罪人为义，并使耶稣复活，是为叫我们称义。
+
+[65] 哥林多前书 1:16-25 — "十字架看似愚拙的智慧"（2026）
+中心思想：不要作听起来有智慧的愚人，而要作听起来愚拙的智者，因为神乐意拯救一切相信被钉十字架之基督这信息的人。
+三个要点：人对基督十字架那听似聪明的难处（18-21 节）；神在基督十字架里那听似愚拙的答案（22-23 节）；作听似愚拙的智者，传扬并赞美被钉十字架的基督（24-25 节）。十字架的道理在灭亡的人为愚拙，在得救的人却为神的大能。犹太人要神迹，希腊人求智慧，但神乐意借着世人眼中软弱愚拙的来施行拯救，所以我们不可为了让教会显得聪明，而淡化十字架的绊脚石。讲员以蒂亚戈·雷赫（Tiago Rech）为例：他曾被拍到独自坐在空荡荡的看台上支持球队，八年后却带领这支球队夺得首个冠军；最后以伊丽莎白·福德（Elizabeth Foord）作结，她身材娇小，却在主里大有力量。神的愚拙总比人智慧，神的软弱总比人强壮。
+
+[66] 加拉太书 3:27-4:7 — "种族、性别、阶层：要像儿子，不要像奴仆那样思想"（2026）
+中心思想：你们受洗归入基督，就是披戴基督，在祂里面都成为一了。所以不要像奴仆那样认定自己的身份，而要照神看你的方式认定自己：你是祂收养的儿子。
+翁牧师从一段令人尴尬的糊涂经历说起：对一位陌生人，先说他来自“韩国”，又说“日本”，最后才说是“香港”。他借此问：我们怎样认定自己的身份？并指出，按种族、阶层或性别把自己分门别类，正是仍受世上小学所奴役之人的标记（3:28；4:1–3）。神差遣祂的儿子，要把律法以下的人赎出来，又差祂的灵进入我们的心，使我们呼叫“阿爸，父”（4:4–6）。我们既受洗归入基督、披戴基督，就在祂里面成为一了；所以我们要照神看我们的方式认定自己：我们是祂收养的儿子，是后嗣（3:27–29；4:7）。
+
+[67] 以弗所书 1:15-19 — "保罗为以弗所教会向神呼求"（Thanksgiving series Part 3）
+中心思想：要向神呼求：为教会的信心献上感谢，在包容一切的爱中显出我们的信心，并在祂荣耀的呼召中寻得我们的盼望。
+保罗为以弗所信徒的信心和爱心感谢神。他祷告求父赐给他们那赐人智慧和启示的灵，照明他们心中的眼睛，使他们知道祂的恩召有何等指望，祂在圣徒中得的基业有何等丰盛的荣耀，并祂的能力是何等浩大无比。在爱中显明出来的信心，是基督徒真正成长的标记。
+
+[68] 以弗所书 6:10-20 — "新时代的属灵军装"（客座讲道，2026）
+中心思想：在人工智能和数码时代，要醒悟面对新的属灵争战，省察自己，穿上神的全副军装，靠着圣灵祷告，从而改变。
+智能手机、互联网和人工智能悄悄塑造并控制我们，成了新的偶像。这篇新年讲道从保罗要我们穿戴神所赐全副军装的呼召出发，劝勉信徒醒悟面对这场争战，诚实承认问题并作出改变。实际的例子是一位信徒把手机放远、把圣经放在床边，学习先祷告、先亲近神。
+
+[69] 帖撒罗尼迦后书 1:3-12 — "仰望得生（一）：地狱永恒的恐怖"（2025）
+中心思想：神必公义地审判世界，所以要为耶稣的荣耀在福音使命上坚忍到底；唯有祂能救我们脱离地狱永恒的恐怖。
+你的灵魂将往哪里去？保罗以神最终审判的确定性安慰一个受逼迫的教会，并严肃地描述那等候着不认识神、不听从福音之人的永远沉沦。这个现实非但不叫我们瘫痪，反而推动忠心的余民在福音使命上坚忍到底，祷告使主耶稣的名在我们身上得荣耀，我们也在祂身上得荣耀。
+
+[70] 彼得前书 1:1-12 — "蒙拣选寄居者的活泼盼望"（Vision series Part 1）
+中心思想：我们是蒙拣选的寄居者，在复活的基督里得了重生，蒙神能力保守，并借着圣灵，通过传福音的人领受救恩。
+基督徒既是蒙拣选的（在神眼中为宝贵），又是寄居的（被世界所弃绝）。他们是照父神的先见被拣选，借着圣灵得成圣洁，蒙耶稣基督之血所洒的。因为基督活着，我们就有活泼的盼望。我们的基业是不能朽坏、不能玷污、不能衰残的。我们在试炼中仍能喜乐，因为试炼使信心得以精炼。连天使也愿意详细察看这福音。
+
+[71] 彼得前书 1:13-21 — "盼望、圣洁的敬畏与虚妄的遗传"
+中心思想：要把心思专注在基督的盼望上，存敬畏父神的心度日，因为基督已救赎你脱离祖宗所传虚妄的遗传。
+“要约束你们的心”——要将心思专注于基督这唯一的盼望。你们既作顺命的儿女，就要圣洁——不要效法从前蒙昧无知的时候。既称那不偏待人、按各人行为审判人的主为父，就当存敬畏的心度日。你们得赎，脱去祖宗所传流虚妄的行为，不是凭着金银，乃是凭着基督的宝血，如同无瑕疵、无玷污的羔羊之血。
+
+[72] 彼得前书 1:22-25 — "你的心灵有多洁净"
+Having purified your souls by obedience to the truth for a sincere brotherly love, love one another earnestly from a pure heart, since you have been born again — not of perishable seed but of imperishable, through the living and abiding word of God. "All flesh is like grass... but the word of the Lord remains forever." This is the good news preached to you.
+
+[73] 彼得前书 2:1-10 — "盼望之家（一）：活石建成的家"（Advent）
+中心思想：你们若尝过主耶稣的恩慈，就要在来到祂——那活石——面前时，爱慕祂纯净的话语，也成为活石，赞美祂的美善。
+要除去一切的恶毒、诡诈、假善、嫉妒和一切毁谤的话。要爱慕那纯净的灵奶，就是神的话语。来到耶稣这活石面前——祂固然是被人所弃的，却是被神所拣选、所宝贵的。我们也像活石，被建造成为灵宫，作圣洁的祭司。“惟有你们是被拣选的族类，是有君尊的祭司，是圣洁的国度，是属神的子民，要叫你们宣扬那召你们出黑暗入奇妙光明者的美德。”
+
+[74] 彼得前书 2:18-25 — "顺服世上的主人"（史德主教，2025）
+中心思想：基督徒作为天上的国民，跟随为我们受苦的基督，顺服世上的掌权者，即使对方不公。
+作天上的国民，不等于要离开这个世界。彼得吩咐作仆人的基督徒存敬畏神的心顺服乖僻的主人，这原则也适用于雇主和老师。我们忍耐承受不公，因为耶稣以义的代替不义的，在木头上担当了我们的罪；所以我们拒绝报复，过良善的生活，叫别人因此归荣耀给神。
+
+[75] 约翰一书 4:7-11 — "不断给予的礼物"（2024年将临期）
+中心思想：蒙爱的人哪，要将神赦罪又赐生命的爱当作礼物送给人，这爱已在圣子成就赎罪的使命中显明出来。
+神所爱的人彼此相爱，因为神就是爱——没有爱心的，就不认识神。爱在圣子的使命中显明：神差祂独生子作了我们的罪的挽回祭，使我们借着祂得生。神既是这样爱我们，我们也当彼此相爱——这就是不断给予的礼物。
+
+[76] 启示录 7:9-17 — "从大患难到宝座前：天上永恒的庆典"（2026）
+中心思想：既然患难不是终点，而是通往宝座的道路，就要与那用羔羊的血洗白衣裳、数不过来的大群人一同站立，与全天庭一同敬拜，并等候那位要亲自擦去一切眼泪的神。
+年迈的约翰被放逐在拔摩海岛，当时教会正在罗马的逼迫下受苦。他看见有许多的人，没有人能数过来，是从各国、各族、各民、各方来的，站在宝座前，手拿象征得胜的棕树枝——他们高声呼喊：救恩归于神，而不是归于他们自己的忍耐。众天使都面伏于地，献上七重的颂赞；一位长老解释说，这些人是从大患难中出来的，曾用羔羊的血把衣裳洗白净了——这洁净是被动领受的，是一次永远的，永不重复。讲道中还讲到一位失去家园和家人的难民，却在教会里重新找到了家和家人；也讲到一位父亲，儿子去世三年后仍在哭泣。讲道借此深切地指出：羔羊必牧养我们，领我们到生命水的泉源；神自己也必俯身擦去我们一切的眼泪。
+
+[77] 启示录 21:1-8 — "举目得生（二）：神得胜众子的永恒家园"
 A new heaven and a new earth. The New Jerusalem comes down from God. "Behold, the dwelling place of God is with man." He will wipe every tear. No more death, mourning, crying, or pain. "Behold, I am making all things new." To the one who conquers: "I will be his God and he will be my son." But the cowardly, faithless, detestable, murderers, sexually immoral, sorcerers, idolaters, and liars — their portion is the lake of fire. The eternal home awaits God's conquering sons in Christ.
 `;
 
@@ -841,10 +1204,9 @@ function buildSermonIndex() {
     const refEl = item.querySelector('.sermon-ref');
     const nameEl = item.querySelector('.sermon-name');
     if (!refEl || !nameEl) return;
-    const ref = refEl.textContent.trim();
-    // Get just the title (not the note span)
-    const noteEl = nameEl.querySelector('.note');
-    const title = (noteEl ? nameEl.firstChild.textContent : nameEl.textContent).trim();
+    const ref = chipText(refEl);
+    const title = chipText(nameEl);
+    const noteEl = nameEl.querySelector('.en .note');
     const note = noteEl ? noteEl.textContent.trim() : '';
     // Normalise ref: replace en/em dashes with hyphens, normalise whitespace
     const normalisedRef = ref.replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
@@ -855,12 +1217,13 @@ function buildSermonIndex() {
 function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
 // ─── Sermon chip expand / scroll ─────────────────────────────────────────
-function parseSermonBody(ref, title) {
+function parseSermonBody(ref, title, lang) {
   // Find the matching [N] entry in SERMON_CONTEXT and extract body text
   const normalisedRef = ref.replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
   // SERMON_CONTEXT entries look like: [N] Ref — "Title" ...\n[content]\n
   const entries = SERMON_CONTEXT.split(/\n(?=\[\w+\])/);
-  for (const entry of entries) {
+  const zhEntries = SERMON_CONTEXT_ZH.split(/\n(?=\[\w+\])/);
+  for (const [i, entry] of entries.entries()) {
     const headerMatch = entry.match(/^\[[\w]+\]\s+(.+?)\s+—\s+"(.+?)"/);
     if (!headerMatch) continue;
     const entryRef = headerMatch[1].replace(/\s+/g, ' ').trim();
@@ -869,8 +1232,8 @@ function parseSermonBody(ref, title) {
     const eNorm = entryRef.replace(/[–—]/g, '-');
     if (eNorm === normalisedRef || entryTitle.toLowerCase() === title.toLowerCase()) {
       // Strip the header line, return the rest
-      const rest = entry.replace(/^\[[\w]+\][^\n]+\n/, '').trim();
-      return rest;
+      const pick = (lang === 'zh' && zhEntries[i] && zhEntries[i].match(/^\[\w+\]/)) ? zhEntries[i] : entry;
+      return pick.replace(/^\[[\w]+\][^\n]+\n/, '').replace(/\n+═══[^\n]*═══\s*$/, '').trim();
     }
   }
   return null;
@@ -882,17 +1245,16 @@ function expandSermonChip(item) {
     item.classList.toggle('open');
     return;
   }
-  const ref = item.querySelector('.sermon-ref').textContent.trim();
-  const nameEl = item.querySelector('.sermon-name');
-  const noteEl = nameEl.querySelector('.note');
-  const title = (noteEl ? nameEl.firstChild.textContent : nameEl.textContent).trim();
+  const ref = chipText(item.querySelector('.sermon-ref'));
+  const title = chipText(item.querySelector('.sermon-name'));
+  const lang = currentLang();
 
-  const body = parseSermonBody(ref, title);
+  const body = parseSermonBody(ref, title, lang);
   const bodyDiv = document.createElement('div');
   bodyDiv.className = 'sermon-body';
   if (body) {
     // Format big idea on a separate line if present
-    const bigIdeaMatch = body.match(/^Big Idea:\s*(.+?)(?:\n|$)/);
+    const bigIdeaMatch = body.match(/^(?:Big Idea:|中心思想：)\s*(.+?)(?:\n|$)/);
     let html = '';
     let rest = body;
     if (bigIdeaMatch) {
@@ -908,19 +1270,19 @@ function expandSermonChip(item) {
     });
     bodyDiv.innerHTML = html;
   } else {
-    bodyDiv.innerHTML = '<em>Sermon summary unavailable.</em>';
+    bodyDiv.innerHTML = lang === 'zh' ? '<em>暂无讲道摘要。</em>' : '<em>Sermon summary unavailable.</em>';
   }
   if (item.dataset.date) {
     const dateP = document.createElement('p');
     dateP.className = 'preached';
-    dateP.textContent = `Preached at St Paul's Kogarah on ${item.dataset.date}`;
+    dateP.textContent = lang === 'zh' ? `${zhDate(item.dataset.date)}在高嘉华圣保罗堂讲道` : `Preached at St Paul's Kogarah on ${item.dataset.date}`;
     bodyDiv.insertBefore(dateP, bodyDiv.firstChild);
   }
   if (item.dataset.page) {
     const linkP = document.createElement('p');
     linkP.style.marginTop = '0.8rem';
-    linkP.innerHTML = `<a class="bible-link" href="${item.dataset.page}">Read the full sermon →</a>` +
-      (item.dataset.yt ? ` &nbsp;·&nbsp; <a class="bible-link" href="${item.dataset.yt}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>` : '');
+    linkP.innerHTML = `<a class="bible-link" href="${item.dataset.page}">${lang === 'zh' ? '阅读讲道全文 →' : 'Read the full sermon →'}</a>` +
+      (item.dataset.yt ? ` &nbsp;·&nbsp; <a class="bible-link" href="${item.dataset.yt}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '在 YouTube 观看' : 'Watch on YouTube'}</a>` : '');
     bodyDiv.appendChild(linkP);
   }
   item.appendChild(bodyDiv);
@@ -937,7 +1299,39 @@ function bindSermonChips() {
   });
 }
 
+// ─── Language: English / 简体中文 ─────────────────────────────────────────
+// Follows the shared menu bar (window.KOG.lang, "kog:lang" event); ?lang=zh also works.
+function currentLang() {
+  const K = window.KOG;
+  if (K && K.lang) return K.lang === 'en' ? 'en' : 'zh';
+  const q = new URLSearchParams(location.search).get('lang');
+  return q && q.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+}
+function chipText(el) {
+  // English text of a chip part, without its note
+  if (!el) return '';
+  const part = el.querySelector('.en') || el;
+  const c = part.cloneNode(true);
+  c.querySelectorAll('.note').forEach(x => x.remove());
+  return c.textContent.trim();
+}
+const ZH_MONTHS = {January:1,February:2,March:3,April:4,May:5,June:6,July:7,August:8,September:9,October:10,November:11,December:12};
+function zhDate(s) {
+  const m = String(s || '').match(/(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})/);
+  return m && ZH_MONTHS[m[2]] ? `${m[3]}年${ZH_MONTHS[m[2]]}月${m[1]}日` : s;
+}
+function setLang(lang) {
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+  document.title = lang === 'zh' ? '讲道文库 — 高嘉华圣保罗堂' : "Sermon Library — St Paul's Anglican Kogarah";
+  document.querySelectorAll('.sermon-item .sermon-body').forEach(b => b.remove());
+  document.querySelectorAll('.sermon-item.open').forEach(item => { item.classList.remove('open'); expandSermonChip(item); });
+}
+document.addEventListener('kog:lang', () => setLang(currentLang()));
+setLang(currentLang());
+
 window.addEventListener('load', () => {
+  setLang(currentLang());
   buildSermonIndex();
   bindSermonChips();
   setTimeout(() => toggleLibrary(), 250);
