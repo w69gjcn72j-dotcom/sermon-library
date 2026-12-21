@@ -2088,7 +2088,11 @@ function ttsChunks(parts) {
   });
   return out.filter(x => x.trim());
 }
+/* iPhone and iPad: name no voice, so the device uses the one chosen in its own settings. */
+const TTS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 function ttsVoice() {
+  if (TTS_IOS) return null;
   const vs = ttsSynth.getVoices(), want = TTS_ZH ? ["zh-cn", "zh"] : ["en-au", "en-gb", "en"];
   for (const p of want) {
     const v = vs.find(v => v.lang && v.lang.replace("_", "-").toLowerCase().indexOf(p) === 0);
@@ -2116,7 +2120,9 @@ function ttsNext(gen) {
   if (gen !== tts.gen) return;
   if (tts.i >= tts.q.length) { ttsStop(); return; }
   const u = new SpeechSynthesisUtterance(tts.q[tts.i]);
-  const v = ttsVoice();
+  /* Pick once per reading: the voice list can load late, and re-picking changed voice mid-way. */
+  if (tts.i === 0) tts.voice = ttsVoice();
+  const v = tts.voice;
   if (v) u.voice = v;
   u.lang = v ? v.lang : (TTS_ZH ? "zh-CN" : "en-AU");
   u.rate = tts.rate;
